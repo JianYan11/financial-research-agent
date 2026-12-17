@@ -11,6 +11,10 @@ See the build plan: [docs/PLAN.md](docs/PLAN.md)
 
 ![Tug of war screen](docs/images/tug-of-war.png)
 
+## Website
+
+The app is online at https://jianyan11.github.io/financial-research-agent/ . Every change merged into `main` updates it (see `.github/workflows/pages.yml`).
+
 ## Run it
 
 You need Python 3.11+ and Node.js 20+.
