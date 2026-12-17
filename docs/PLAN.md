@@ -68,7 +68,7 @@ One **tick** is one step of time. Plan: 10 ticks per trading day, about 50 tradi
 
 ### Tick message (the contract between backend and frontend)
 
-Both screens read the same messages, so they always match. A run file has one JSON message per line.
+Both screens read the same messages, so they always match. A run file is a JSON array with one message per line.
 
 The **first line** is a header. It lists things that do not change: the trading days, the news events, the real prices, the trader types, and the cartoon people (`agents`, each with an `id` and a `type`).
 
@@ -193,7 +193,7 @@ Each phase ends with something we can see and test.
 - Traders: the types in section 4, each with cash, shares, risk level, mood and noise.
 - News is typed in by hand as numbers for now (for example, "Huang resigns: mood -0.5 for funds, +0.6 for retail").
 - Spread of news: a social network. Influencers hear first, others hear from friends later.
-- Output: tick messages saved to `data/runs/*.jsonl` (one JSON message per line).
+- Output: tick messages saved to `frontend/public/runs/latest.json` (a JSON array, one message per line).
 - **Done when:** a run of 500 ticks with 10,000 traders finishes in under 1 minute, and the price goes down on bad news and up on good news.
 
 ### Phase 3: Stats screen (about 3 days)

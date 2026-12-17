@@ -11,6 +11,10 @@ describe("parseRun", () => {
     expect(run.header.kind).toBe("header");
     expect(run.ticks).toHaveLength(2);
   });
+  it("also reads a JSON array", () => {
+    const run = parseRun(JSON.stringify([header, tick(0, 100)]));
+    expect(run.ticks).toHaveLength(1);
+  });
   it("refuses a file without a header", () => {
     expect(() => parseRun(JSON.stringify(tick(0, 1)))).toThrow();
   });

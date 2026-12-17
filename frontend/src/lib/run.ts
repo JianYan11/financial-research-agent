@@ -49,13 +49,16 @@ export interface Tick {
 
 export interface Run { header: Header; ticks: Tick[] }
 
+/** Reads a run file: a JSON array of messages, or one JSON message per line (JSONL). */
 export function parseRun(text: string): Run {
-  const lines = text.split("\n").filter((l) => l.trim());
-  if (!lines.length) throw new Error("Empty run file");
-  const header = JSON.parse(lines[0]) as Header;
-  if (header.kind !== "header") throw new Error("First line must be the header");
-  const ticks = lines.slice(1).map((l) => JSON.parse(l) as Tick);
-  return { header, ticks };
+  const trimmed = text.trim();
+  const msgs: unknown[] = trimmed.startsWith("[")
+    ? JSON.parse(trimmed)
+    : trimmed.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+  if (!msgs.length) throw new Error("Empty run file");
+  const header = msgs[0] as Header;
+  if (header.kind !== "header") throw new Error("The first message must be the header");
+  return { header, ticks: msgs.slice(1) as Tick[] };
 }
 
 export async function loadRun(url: string): Promise<Run> {

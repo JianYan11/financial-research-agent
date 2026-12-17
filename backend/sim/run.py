@@ -2,7 +2,7 @@
 
 Run it from the backend folder:
 
-    python -m sim.run --out ../frontend/public/runs/latest.jsonl
+    python -m sim.run --out ../frontend/public/runs/latest.json
 """
 from __future__ import annotations
 
@@ -239,16 +239,16 @@ def fit_report(messages: list[dict]) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", default="../frontend/public/runs/latest.jsonl")
+    ap.add_argument("--out", default="../frontend/public/runs/latest.json")
     ap.add_argument("--seed", type=int, default=Config.seed)
     ap.add_argument("--traders", type=int, default=Config.n_traders)
     args = ap.parse_args()
     msgs = run(Config(seed=args.seed, n_traders=args.traders))
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
+    # A JSON array with one message per line: valid JSON, and still easy to read line by line
     with path.open("w") as f:
-        for m in msgs:
-            f.write(json.dumps(m, separators=(",", ":")) + "\n")
+        f.write("[\n" + ",\n".join(json.dumps(m, separators=(",", ":")) for m in msgs) + "\n]\n")
     rep = fit_report(msgs)
     print(f"Wrote {len(msgs) - 1} ticks to {path}")
     for r in rep["rows"]:
