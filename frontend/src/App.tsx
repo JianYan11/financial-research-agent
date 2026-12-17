@@ -58,7 +58,9 @@ function Main({ run }: { run: Run }) {
         </label>
         <Timeline run={run} t={player.t} onSeek={player.setT} />
       </div>
-      <p className="note">The story and the real prices come from news reports. The simulated price comes from the trader model; it shows how a crowd can react, not an exact forecast. Mood numbers for each news item are hand-typed for now (an LLM will write them in a later step).</p>
+      <p className="note">The story and the real prices come from news reports. The simulated price comes from the trader model; it shows how a crowd can react, not an exact forecast. {run.header.signals_source?.startsWith("llm:")
+          ? `Mood numbers for each news item were written by an LLM (${run.header.signals_source.slice(4)}) from the news text, once, before the simulation.`
+          : "Mood numbers for each news item are hand-typed."}</p>
     </div>
   );
 }

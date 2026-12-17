@@ -143,14 +143,19 @@ export default function TugOfWar({ run, t }: Props) {
         if (pullGap < -15) trip(buyers);
         if (pullGap > 15) trip(sellers);
 
-        const ROWS = 6;
+        // The rope always has the same length. Each team fits its people onto its half:
+        // with more people, the team stands in more rows instead of making the rope longer.
+        const half = ropeHalf(W);
         const lineUp = (ids: number[], side: -1 | 1) => {
-          const cols = Math.ceil(ids.length / ROWS) || 1;
-          const room = side < 0 ? knot! - s0 * 4 - 10 : W - knot! - s0 * 4 - 10;
-          const gap = Math.max(s0 * 0.9, Math.min(s0 * 2.4, room / cols));
+          const room = half - s0 * 4;
+          const colsFit = Math.max(1, Math.floor(room / (s0 * 1.2)) + 1);
+          const rows = Math.max(6, Math.ceil(ids.length / colsFit));
+          const cols = Math.ceil(ids.length / rows) || 1;
+          const gap = cols > 1 ? Math.min(s0 * 2.4, room / (cols - 1)) : 0;
+          const rowGap = Math.min(s0 * 1.5, (s0 * 12) / rows);
           ids.forEach((id, k) => {
-            const col = Math.floor(k / ROWS), row = k % ROWS;
-            moveTo(cartoons[id], knot! + side * (s0 * 4 + col * gap), ry + (row - (ROWS - 1) / 2) * s0 * 1.5, 4);
+            const col = Math.floor(k / rows), row = k % rows;
+            moveTo(cartoons[id], knot! + side * (s0 * 4 + col * gap), ry + (row - (rows - 1) / 2) * rowGap, 4);
           });
         };
         lineUp(sellers, -1);
@@ -162,10 +167,8 @@ export default function TugOfWar({ run, t }: Props) {
         });
 
         // Rope and flag
-        const left = Math.min(...sellers.map((i) => cartoons[i].x ?? knot!), knot! - 40);
-        const right = Math.max(...buyers.map((i) => cartoons[i].x ?? knot!), knot! + 40);
         rope.clear();
-        rope.moveTo(Math.max(0, left - s0), ry - s0 * 2.5).lineTo(Math.min(W, right + s0), ry - s0 * 2.5)
+        rope.moveTo(knot! - half - s0, ry - s0 * 2.5).lineTo(knot! + half + s0, ry - s0 * 2.5)
           .stroke({ width: s0 * 0.7, color: 0xa0703c, cap: "round" });
         // The flag on the rope is the price. It is drawn above the crowd so it is always visible.
         const top = ry - s0 * 14;
@@ -263,6 +266,11 @@ const BIG: Record<TypeKey, number> = {
   retail_us: 1, retail_foreign: 1, options: 1, crypto_24h: 1, short: 1.15,
   hedge_fund: 1.45, active_fund: 1.45, index_fund: 1.6, market_maker: 1.2,
 };
+
+/** Half the rope's length. It depends only on the screen width, so the rope never grows or shrinks. */
+function ropeHalf(W: number) {
+  return W * 0.15;
+}
 
 function priceX(p: number, W: number) {
   return W * 0.06 + W * 0.88 * (Math.max(PRICE_MIN, Math.min(PRICE_MAX, p)) - PRICE_MIN) / (PRICE_MAX - PRICE_MIN);
