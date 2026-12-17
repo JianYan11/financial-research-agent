@@ -5,7 +5,7 @@ import TugOfWar from "./screens/TugOfWar/TugOfWar";
 import Stats from "./screens/Stats/Stats";
 import Timeline from "./components/Timeline";
 
-const RUN_URL = new URLSearchParams(location.search).get("run") ?? "/runs/latest.jsonl";
+const RUN_URL = new URLSearchParams(location.search).get("run") ?? "runs/latest.json";
 const STATUS_WORD = { confirmed: "Confirmed", reported: "Reported by news outlets", alleged: "Not proven" };
 
 export default function App() {
