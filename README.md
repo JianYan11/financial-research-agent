@@ -28,9 +28,18 @@ make test      # run all tests
 
 A saved run is already in the repo, so `make dev` works without `make sim`.
 
+### Let an LLM read the news (optional)
+
+```bash
+ant auth login     # or set ANTHROPIC_API_KEY
+make sim-llm       # Claude Haiku 5.5 reads the 9 news items, then the simulation runs
+```
+
+This does **not** make the website slower. The LLM (large language model) runs only once, before the simulation, with 9 requests sent at the same time (about 10 to 20 seconds, less than 1 cent with Haiku). Each answer is saved in `data/llm_cache/`, so the next `make sim-llm` reuses it, costs nothing and takes about 2 seconds. The website only plays the saved run file, as before. Use `--llm-model claude-opus-5-5` for a stronger model, and `--offline` to never call the API.
+
 ## How it works (short)
 
-1. `data/events.json` has the 9 news items. For each trader type it has two hand-typed numbers: **mood** (fear or hope) and **value** (how much the news changes what the stock is worth). An LLM (large language model) will write these numbers in Phase 5.
+1. `data/events.json` has the 9 news items. For each trader type it has two hand-typed numbers: **mood** (fear or hope) and **value** (how much the news changes what the stock is worth). With `make sim-llm`, an LLM (large language model) writes these numbers and the speech-bubble lines from the news text instead (see `backend/sim/news_reader.py`).
 2. News spreads through a social network. Fast traders (options, crypto, hedge funds) hear first. Retail investors often hear later, from friends.
 3. 10,000 traders of 9 types each decide to buy, sell or wait, from their mood, the gap between price and value, recent price moves and some personal noise.
 4. A simple market turns more buying into a higher price and more selling into a lower price.

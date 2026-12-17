@@ -215,11 +215,13 @@ class Simulation:
         }
 
 
-def run(cfg: Config | None = None, scenario: Scenario | None = None) -> list[dict]:
+def run(cfg: Config | None = None, scenario: Scenario | None = None,
+        signals_source: str = "hand") -> list[dict]:
     cfg = cfg or Config()
     scenario = scenario or load_scenario(cfg.ticks_per_day)
     sim = Simulation(cfg, scenario)
     out = [sim.header()]
+    out[0]["signals_source"] = signals_source
     for t in range(len(scenario.days) * cfg.ticks_per_day):
         out.append(sim.step(t))
     return out
@@ -242,8 +244,22 @@ def main() -> None:
     ap.add_argument("--out", default="../frontend/public/runs/latest.json")
     ap.add_argument("--seed", type=int, default=Config.seed)
     ap.add_argument("--traders", type=int, default=Config.n_traders)
+    ap.add_argument("--llm", action="store_true",
+                    help="let an LLM read the news (once, saved in data/llm_cache) "
+                         "instead of the hand-typed numbers")
+    ap.add_argument("--llm-model", default=None, help="Claude model for --llm")
+    ap.add_argument("--offline", action="store_true",
+                    help="with --llm: only use saved LLM answers, never call the API")
     args = ap.parse_args()
-    msgs = run(Config(seed=args.seed, n_traders=args.traders))
+    cfg = Config(seed=args.seed, n_traders=args.traders)
+    scenario = load_scenario(cfg.ticks_per_day)
+    source = "hand"
+    if args.llm:
+        from .news_reader import DEFAULT_MODEL, read_news  # needs: pip install -e "backend[llm]"
+        model = args.llm_model or DEFAULT_MODEL
+        read_news(scenario.events, model=model, offline=args.offline)
+        source = f"llm:{model}"
+    msgs = run(cfg, scenario, signals_source=source)
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
     # A JSON array with one message per line: valid JSON, and still easy to read line by line

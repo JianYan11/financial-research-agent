@@ -20,6 +20,8 @@ export interface Header {
   events: NewsEvent[];
   real_prices: { date: string; tick: number; price: number; source: string }[];
   start_price: number;
+  /** "hand" (hand-typed numbers) or "llm:<model>" (numbers written by an LLM from the news text). */
+  signals_source?: string;
   background: { from: string; to: string; drift_per_day: number; why: string }[];
   config: { n_traders: number; seed: number };
 }
