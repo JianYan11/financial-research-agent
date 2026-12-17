@@ -1,0 +1,97 @@
+// Types and helpers for the tick messages written by backend/sim/run.py.
+
+export type TypeKey =
+  | "retail_us" | "retail_foreign" | "options" | "short" | "hedge_fund"
+  | "active_fund" | "index_fund" | "market_maker" | "crypto_24h";
+
+export interface NewsEvent {
+  id: string; date: string; title: string; text: string;
+  status: "confirmed" | "reported" | "alleged"; tick: number;
+}
+
+export interface Header {
+  kind: "header";
+  ticker: string;
+  ticks_per_day: number;
+  n_ticks: number;
+  days: string[];
+  types: { key: TypeKey; name: string; share: number }[];
+  agents: { id: number; type: TypeKey; influence: number }[];
+  events: NewsEvent[];
+  real_prices: { date: string; tick: number; price: number; source: string }[];
+  start_price: number;
+  background: { from: string; to: string; drift_per_day: number; why: string }[];
+  config: { n_traders: number; seed: number };
+}
+
+/** One cartoon on one tick: [mood -100..100, stance -1/0/1, heard 0/1, say or null] */
+export type AgentState = [number, -1 | 0 | 1, 0 | 1, string | null];
+
+export interface Stats {
+  heard_pct: number;
+  heard_by_type: Record<TypeKey, number>;
+  ticks_since_news: number;
+  buyers: number; sellers: number; watchers: number;
+  sell_money: number; buy_money: number; // share of all buying power on each side
+  by_type: Record<TypeKey, [number, number]>; // [share selling, share buying]
+  mood_hist: number[];
+  mood_mean: number;
+  fear_greed: number;
+  short_units: number;
+}
+
+export interface Tick {
+  kind: "tick"; t: number; day: string; price: number; volume: number;
+  news: string; news_now: boolean;
+  agents: AgentState[];
+  stats: Stats;
+}
+
+export interface Run { header: Header; ticks: Tick[] }
+
+export function parseRun(text: string): Run {
+  const lines = text.split("\n").filter((l) => l.trim());
+  if (!lines.length) throw new Error("Empty run file");
+  const header = JSON.parse(lines[0]) as Header;
+  if (header.kind !== "header") throw new Error("First line must be the header");
+  const ticks = lines.slice(1).map((l) => JSON.parse(l) as Tick);
+  return { header, ticks };
+}
+
+export async function loadRun(url: string): Promise<Run> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Could not load ${url} (${res.status})`);
+  return parseRun(await res.text());
+}
+
+/** Index of the latest news event at or before tick t. */
+export function eventIndexAt(events: NewsEvent[], t: number): number {
+  let idx = 0;
+  events.forEach((e, i) => { if (e.tick <= t) idx = i; });
+  return idx;
+}
+
+/** Price at a fractional tick, so animation is smooth between ticks. */
+export function priceAt(ticks: Tick[], t: number): number {
+  const i = Math.max(0, Math.min(ticks.length - 1, Math.floor(t)));
+  const j = Math.min(ticks.length - 1, i + 1);
+  const k = Math.max(0, Math.min(1, t - i));
+  return ticks[i].price + (ticks[j].price - ticks[i].price) * k;
+}
+
+/** Small groups so charts never need more than 4 colors. */
+export const GROUPS: { name: string; types: TypeKey[] }[] = [
+  { name: "Retail", types: ["retail_us", "retail_foreign"] },
+  { name: "Fast traders", types: ["options", "crypto_24h"] },
+  { name: "Shorts and hedge funds", types: ["short", "hedge_fund"] },
+  { name: "Slow funds", types: ["active_fund", "index_fund"] },
+];
+
+export const COLORS = {
+  sell: "#ec4647",
+  buy: "#257de0",
+  ink: "#23301f",
+  dim: "#5d6b58",
+  grid: "#dfe6da",
+  series: ["#257de0", "#f47230", "#00b894", "#6a4ce2"],
+};

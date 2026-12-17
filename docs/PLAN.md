@@ -68,27 +68,34 @@ One **tick** is one step of time. Plan: 10 ticks per trading day, about 50 tradi
 
 ### Tick message (the contract between backend and frontend)
 
-Both screens read the same message, so they always match.
+Both screens read the same messages, so they always match. A run file has one JSON message per line.
+
+The **first line** is a header. It lists things that do not change: the trading days, the news events, the real prices, the trader types, and the cartoon people (`agents`, each with an `id` and a `type`).
+
+Every **other line** is one tick. To keep the file small, each cartoon is a short list `[mood, team, heard, say]`, in the same order as the header's `agents`:
 
 ```json
 {
-  "tick": 212,
-  "day": "2026-11-12",
-  "price": 164.10,
-  "volume": 812000,
-  "news": {"id": "resign", "title": "Huang resigns as CEO"},
-  "agents": [
-    {"id": 17, "type": "retail_us", "mood": 0.6, "heard": true,
-     "action": "buy", "size": 3, "say": "Buy the dip!"}
-  ],
+  "kind": "tick", "t": 212, "day": "2026-11-12", "price": 164.10, "volume": 812.0,
+  "news": "resigns", "news_now": false,
+  "agents": [[60, 1, 1, "Buy the dip!"], [-35, -1, 1, null]],
   "stats": {
     "heard_pct": 0.63,
+    "heard_by_type": {"retail_us": 0.41, "options": 0.97},
     "buyers": 412, "sellers": 227, "watchers": 361,
-    "mood_hist": [3, 8, 20, 41, 66, 90, 70, 40, 15, 5],
-    "by_type": {"retail_us": {"buy": 0.7, "sell": 0.1}}
+    "buy_money": 0.18, "sell_money": 0.24,
+    "by_type": {"retail_us": [0.1, 0.7]},
+    "mood_hist": [0.01, 0.03, 0.08, 0.2, 0.3, 0.2, 0.1, 0.05, 0.02, 0.01],
+    "mood_mean": -0.05, "fear_greed": 47, "short_units": 1200
   }
 }
 ```
+
+- `mood` is -100 (panic) to +100 (very happy).
+- `team` is -1 (wants to sell), 0 (watching), 1 (wants to buy).
+- `heard` is 1 when this person has heard the latest news.
+- `say` is a short speech bubble, or `null`.
+- `by_type` gives [share selling, share buying] for each trader type.
 
 The screen draws at most a few hundred cartoon people. If the simulation has more traders, **one cartoon stands for a group** (for example, one figure = 1,000 retail investors).
 
@@ -241,7 +248,21 @@ Each phase ends with something we can see and test.
 | Other market news also moved the price | Add a small background market signal. |
 | API cost grows | Cache all LLM answers. Use Haiku. Replays cost nothing. |
 
-## 9. First tasks to start now
+## 9. Status (December 17, 2026)
+
+| Phase | Status |
+|---|---|
+| 0. Set up | Done: folders, `Makefile`, tests, GitHub Actions |
+| 1. Data | Done: 9 news events and real closing prices (some prices are derived from reported % moves, marked in the file) |
+| 2. Simple simulation | Done: 10,000 traders, 9 types, social network, price-impact market (a simpler choice than an order book; it can be swapped later). A run takes about 2 seconds |
+| 3. Stats screen | Done (first version) |
+| 4. Tug of war screen | Done (first version, PixiJS) |
+| 5. LLM news reader | Next |
+| 6. Live mode | Not started |
+| 7. Tune and check | Started: `python -m sim.tune` does a small grid search. Average gap to the real price is about 8% for the saved run, 4% to 12% across seeds |
+| 8. Polish and demo | Not started |
+
+## 10. First tasks (original list)
 
 1. Phase 0 set up.
 2. Write `events.json` and `nvda_prices.csv` (Phase 1).
