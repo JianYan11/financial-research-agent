@@ -1,0 +1,244 @@
+{
+  "about": "News timeline of the 2026 Jensen Huang incident. 'signals' are hand-typed numbers for each trader type: [mood, value]. mood is from -1 (expects the price to fall) to +1 (expects it to rise). value is the change in what this type thinks the stock is really worth (-0.1 = 10% less). Phase 5 will let an LLM write these numbers from the news text. 'before_open': true means the news came out while the market was closed (night or weekend), so most traders already heard it at the open. 'status' says how sure the facts are: confirmed, reported (by named outlets) or alleged (not proven).",
+  "ticker": "NVDA",
+  "start_date": "2026-10-06",
+  "end_date": "2026-12-15",
+  "start_price": 239.0,
+  "holidays": ["2026-11-26"],
+  "background": {
+    "about": "Price moves the research could not tie to one scandal headline: worries about the whole AI sector and AI financing, the Nov 17 earnings report, and the closed-door Congress testimony in early December. Each period adds a small move per trading day. These are tuned so the scandal does not get all the blame, and they are clearly not from the trader model.",
+    "periods": [
+      {
+        "from": "2026-10-07",
+        "to": "2026-10-28",
+        "drift_per_day": -0.005,
+        "why": "AI sector worries before the first report"
+      },
+      {
+        "from": "2026-11-13",
+        "to": "2026-11-19",
+        "drift_per_day": -0.012,
+        "why": "Earnings week (Nov 17, next day -2.9%) and AI sector worries"
+      },
+      {
+        "from": "2026-11-24",
+        "to": "2026-12-11",
+        "drift_per_day": -0.012,
+        "why": "AI sector worries and Congress testimony in early December"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "peak",
+      "date": "2026-10-06",
+      "title": "Nvidia stock hits a record high",
+      "text": "Before any news, the stock is at its top, about $239. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over 30%).",
+      "status": "confirmed",
+      "signals": {
+        "retail_us": [0.2, 0.0],
+        "retail_foreign": [0.2, 0.0],
+        "options": [0.1, 0.0],
+        "short": [-0.3, -0.03],
+        "hedge_fund": [-0.2, -0.02],
+        "active_fund": [-0.1, -0.01],
+        "crypto_24h": [0.1, 0.0]
+      },
+      "quotes": {
+        "retail_us": ["To the moon!", "Never selling"],
+        "options": ["More calls!"],
+        "short": ["Too expensive"],
+        "hedge_fund": ["Take some profit"],
+        "active_fund": ["Trim a bit"]
+      }
+    },
+    {
+      "id": "nyt_report",
+      "date": "2026-10-29",
+      "title": "First report about the CEO",
+      "text": "The New York Times reports Jensen Huang had a close relationship with a woman linked to a company suspected of sending Nvidia chips to China.",
+      "status": "reported",
+      "signals": {
+        "retail_us": [-0.1, -0.02],
+        "retail_foreign": [-0.1, -0.02],
+        "options": [-0.3, -0.04],
+        "short": [-0.6, -0.08],
+        "hedge_fund": [-0.3, -0.06],
+        "active_fund": [-0.2, -0.05],
+        "crypto_24h": [-0.3, -0.04]
+      },
+      "quotes": {
+        "retail_us": ["Is this bad?", "Just noise"],
+        "options": ["Buy puts"],
+        "short": ["Short it!"],
+        "hedge_fund": ["Lower risk"],
+        "active_fund": ["Watching closely"],
+        "crypto_24h": ["Shorting"]
+      }
+    },
+    {
+      "id": "spy_claims",
+      "date": "2026-11-06",
+      "title": "Spy claims in the news",
+      "text": "Reports say a secret US memo called her a Chinese spy. This is not proven. China says the claims are groundless.",
+      "status": "alleged",
+      "signals": {
+        "retail_us": [-0.3, -0.03],
+        "retail_foreign": [-0.3, -0.03],
+        "options": [-0.5, -0.05],
+        "short": [-0.8, -0.1],
+        "hedge_fund": [-0.5, -0.07],
+        "active_fund": [-0.4, -0.06],
+        "crypto_24h": [-0.5, -0.05]
+      },
+      "quotes": {
+        "retail_us": ["Uh oh...", "Spy?!"],
+        "options": ["Puts, puts!"],
+        "short": ["Going lower!"],
+        "hedge_fund": ["Sell some"],
+        "active_fund": ["Too risky now"]
+      }
+    },
+    {
+      "id": "affair_admitted",
+      "before_open": true,
+      "date": "2026-11-08",
+      "title": "Huang admits an affair",
+      "text": "On a Sunday, Huang apologizes to staff. The board starts an investigation. The stock market is closed, but crypto traders can trade NVDA all day. One trader opens a 10x short worth about $5.4 million.",
+      "status": "confirmed",
+      "signals": {
+        "retail_us": [-0.4, -0.02],
+        "retail_foreign": [-0.4, -0.02],
+        "options": [-0.5, -0.04],
+        "short": [-0.8, -0.08],
+        "hedge_fund": [-0.6, -0.06],
+        "active_fund": [-0.5, -0.05],
+        "crypto_24h": [-0.7, -0.06]
+      },
+      "quotes": {
+        "retail_us": ["Oh no!", "Wait for Monday"],
+        "options": ["Hedge now"],
+        "short": ["Short more!"],
+        "hedge_fund": ["Cut it Monday"],
+        "crypto_24h": ["10x short!"]
+      }
+    },
+    {
+      "id": "lawsuit",
+      "date": "2026-11-09",
+      "title": "Lawsuit, stock opens down 8%",
+      "text": "Investors file a lawsuit. The stock closes at $178.67, down 4%, on a day the wider market rose. Nvidia loses $192 billion of value in one day.",
+      "status": "confirmed",
+      "signals": {
+        "retail_us": [-0.1, 0.0],
+        "retail_foreign": [-0.1, 0.0],
+        "options": [-0.3, -0.02],
+        "short": [-0.7, -0.04],
+        "hedge_fund": [-0.5, -0.03],
+        "active_fund": [-0.4, -0.03],
+        "crypto_24h": [-0.3, -0.02]
+      },
+      "quotes": {
+        "retail_us": ["Cheap now?", "Hold on"],
+        "options": ["So volatile"],
+        "short": ["Ha!"],
+        "hedge_fund": ["Get out"],
+        "active_fund": ["Reduce"]
+      }
+    },
+    {
+      "id": "resigns",
+      "date": "2026-11-12",
+      "title": "Huang resigns as CEO",
+      "text": "The board accepts his resignation. Colette Kress becomes interim CEO. Small investors rush in to buy the drop: about 5 buy orders for every sell order at Fidelity.",
+      "status": "confirmed",
+      "signals": {
+        "retail_us": [0.4, 0.06],
+        "retail_foreign": [0.4, 0.06],
+        "options": [0.2, 0.0],
+        "short": [-0.7, -0.06],
+        "hedge_fund": [-0.6, -0.07],
+        "active_fund": [-0.6, -0.07],
+        "crypto_24h": [-0.2, -0.04]
+      },
+      "quotes": {
+        "retail_us": ["Buy the dip!", "On sale!"],
+        "retail_foreign": ["Buying more"],
+        "options": ["Calls are cheap!"],
+        "short": ["Keep shorting"],
+        "hedge_fund": ["Too risky"],
+        "active_fund": ["No CEO, no way"]
+      }
+    },
+    {
+      "id": "sec_report",
+      "date": "2026-11-20",
+      "title": "Report of an SEC look at accounting",
+      "text": "Reuters reports, citing unnamed sources, that the US market regulator is looking at Nvidia's accounting. The stock falls 14% in one day. Worst week since October 2008.",
+      "status": "reported",
+      "signals": {
+        "retail_us": [-0.7, -0.14],
+        "retail_foreign": [-0.7, -0.14],
+        "options": [-0.8, -0.168],
+        "short": [-1.0, -0.21],
+        "hedge_fund": [-0.9, -0.224],
+        "active_fund": [-0.8, -0.21],
+        "crypto_24h": [-0.8, -0.168]
+      },
+      "quotes": {
+        "retail_us": ["Help!", "I'm out"],
+        "options": ["Sell everything!"],
+        "short": ["Jackpot!"],
+        "hedge_fund": ["Exit!"],
+        "active_fund": ["Accounting?!"]
+      }
+    },
+    {
+      "id": "returns",
+      "before_open": true,
+      "date": "2026-11-23",
+      "title": "Huang comes back as CEO",
+      "text": "After President Trump posts that Huang should return, the board brings him back. The stock jumps 31.5% to $165.05. Short sellers rush to buy back (a short squeeze).",
+      "status": "confirmed",
+      "signals": {
+        "retail_us": [0.75, 0.12],
+        "retail_foreign": [0.75, 0.12],
+        "options": [0.75, 0.12],
+        "short": [0.68, 0.12],
+        "hedge_fund": [0.45, 0.12],
+        "active_fund": [0.38, 0.12],
+        "crypto_24h": [0.68, 0.12]
+      },
+      "quotes": {
+        "retail_us": ["Told you!", "We're back!"],
+        "options": ["Calls! Calls!"],
+        "short": ["Buy back now!"],
+        "hedge_fund": ["Buy back in"],
+        "active_fund": ["Leader is back"]
+      }
+    },
+    {
+      "id": "more_affairs",
+      "date": "2026-12-14",
+      "title": "More affair reports",
+      "text": "Reports, from unnamed sources, say Huang admitted more affairs in his testimony to Congress. Cathie Wood's ARK sells about $48 million of Nvidia. The stock falls to $119.22, about half of its October peak.",
+      "status": "reported",
+      "signals": {
+        "retail_us": [-0.4, -0.08],
+        "retail_foreign": [-0.4, -0.08],
+        "options": [-0.5, -0.1],
+        "short": [-0.7, -0.12],
+        "hedge_fund": [-0.6, -0.12],
+        "active_fund": [-0.6, -0.12],
+        "crypto_24h": [-0.5, -0.1]
+      },
+      "quotes": {
+        "retail_us": ["Not again...", "Still holding"],
+        "options": ["Puts again"],
+        "short": ["Back in!"],
+        "hedge_fund": ["Selling"],
+        "active_fund": ["Sell some"]
+      }
+    }
+  ]
+}
