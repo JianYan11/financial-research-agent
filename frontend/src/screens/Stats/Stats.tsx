@@ -35,7 +35,24 @@ export default function Stats({ run, t, onSeek }: Props) {
     textStyle: TEXT, animation: false,
     grid: { left: 50, right: 90, top: 30, bottom: 30 },
     legend: { top: 0, data: ["模拟股价", "真实收盘价", ...(band ? [`${band.n} 次随机模拟的范围`] : [])], textStyle: TEXT },
-    tooltip: { trigger: "axis", valueFormatter: (v: number) => (v == null ? "-" : `$${v.toFixed(2)}`) },
+    tooltip: {
+      trigger: "axis",
+      // The date, then the simulated price (also ahead of the play head), the real close on days
+      // that have one, and the range over many seeds
+      formatter: (ps: { dataIndex: number }[]) => {
+        const i = ps[0]?.dataIndex ?? 0;
+        const m = ticks[i];
+        if (!m) return "";
+        const dot = (c: string) => `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c};margin-right:6px"></span>`;
+        const step = (i % header.ticks_per_day) + 1;
+        const lines = [`<b>${dayLabel(i)}</b>（当天第 ${step}/${header.ticks_per_day} 段）`,
+          `${dot(COLORS.series[0])}模拟股价：<b>$${m.price.toFixed(2)}</b>${i > tick ? "（尚未播放）" : ""}`];
+        const real = header.real_prices.find((r) => r.date === m.day);
+        lines.push(real ? `${dot(COLORS.series[1])}当天真实收盘价：<b>$${real.price.toFixed(2)}</b>` : `${dot(COLORS.grid)}当天没有已知的真实收盘价`);
+        if (band) lines.push(`${dot("#9cc4ef")}${band.n} 次随机模拟：$${band.lo[i].toFixed(2)} – $${(band.lo[i] + band.width[i]).toFixed(2)}`);
+        return lines.join("<br/>");
+      },
+    },
     xAxis: { type: "category", data: ticks.map((_, i) => i), ...AXIS, axisLabel: { color: COLORS.dim, formatter: (v: string) => dayLabel(+v), interval: header.ticks_per_day * 10 - 1 } },
     yAxis: { type: "value", min: 90, max: 260, ...AXIS, axisLabel: { color: COLORS.dim, formatter: "${value}" } },
     series: [
@@ -107,7 +124,7 @@ export default function Stats({ run, t, onSeek }: Props) {
       grid: { left: 44, right: 20, top: 34, bottom: 34 },
       legend: { top: 0, textStyle: TEXT },
       tooltip: { trigger: "axis", valueFormatter: (v: number) => (v == null ? "-" : `${v}% 已听到`) },
-      xAxis: { type: "category", data: xs, name: "新闻发布后的交易小时数", nameLocation: "middle", nameGap: 22, ...AXIS, axisLabel: { color: COLORS.dim, formatter: (v: string) => hours(+v), interval: 4 } },
+      xAxis: { type: "category", data: xs.map(hours), name: "新闻发布后的交易小时数", nameLocation: "middle", nameGap: 22, ...AXIS, axisLabel: { color: COLORS.dim, interval: 4 } },
       yAxis: { type: "value", min: 0, max: 100, ...AXIS, axisLabel: { color: COLORS.dim, formatter: "{value}%" } },
       series: GROUPS.map((g, gi) => ({
         name: g.name, type: "line", showSymbol: false,
