@@ -88,7 +88,7 @@ export async function loadIndex(): Promise<RunInfo[]> {
 
 export async function loadRun(url: string): Promise<Run> {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Could not load ${url} (${res.status})`);
+  if (!res.ok) throw new Error(`无法加载 ${url}（${res.status}）`);
   return parseRun(await res.text());
 }
 
@@ -109,10 +109,10 @@ export function priceAt(ticks: Tick[], t: number): number {
 
 /** Small groups so charts never need more than 4 colors. */
 export const GROUPS: { name: string; types: TypeKey[] }[] = [
-  { name: "Retail", types: ["retail_us", "retail_foreign"] },
-  { name: "Fast traders", types: ["options", "crypto_24h"] },
-  { name: "Shorts and hedge funds", types: ["short", "hedge_fund"] },
-  { name: "Slow funds", types: ["active_fund", "index_fund"] },
+  { name: "散户", types: ["retail_us", "retail_foreign"] },
+  { name: "快速交易者", types: ["options", "crypto_24h"] },
+  { name: "卖空者和对冲基金", types: ["short", "hedge_fund"] },
+  { name: "慢速基金", types: ["active_fund", "index_fund"] },
 ];
 
 export const COLORS = {

@@ -9,7 +9,7 @@ import Timeline from "./components/Timeline";
 import WhatIfPanel from "./components/WhatIfPanel";
 
 const params = new URLSearchParams(location.search);
-const STATUS_WORD = { confirmed: "Confirmed", reported: "Reported by news outlets", alleged: "Not proven", "what if": "Made up (what if)" };
+const STATUS_WORD = { confirmed: "已证实", reported: "媒体报道", alleged: "未经证实", "what if": "虚构（假如）" };
 
 export default function App() {
   return params.get("live") ? <LiveApp /> : <SavedApp />;
@@ -27,8 +27,8 @@ function SavedApp() {
     setRun(null);
     loadRun(file).then(setRun, (e) => setError(String(e)));
   }, [file]);
-  if (error) return <div className="wrap"><h1>Could not load the simulation</h1><p>{error}</p><p>Run <code>make sim</code> first.</p></div>;
-  if (!run) return <div className="wrap"><p>Loading the simulation...</p></div>;
+  if (error) return <div className="wrap"><h1>无法加载模拟</h1><p>{error}</p><p>请先运行 <code>make sim</code>。</p></div>;
+  if (!run) return <div className="wrap"><p>正在加载模拟……</p></div>;
   return <SavedMain key={file} run={run} index={index} file={file!} onPick={(f) => {
     setFile(f);
     const u = new URL(location.href); u.searchParams.set("run", f); history.replaceState(null, "", u);
@@ -38,7 +38,7 @@ function SavedApp() {
 function SavedMain({ run, index, file, onPick }: { run: Run; index: RunInfo[]; file: string; onPick: (f: string) => void }) {
   const player = usePlayer(run.ticks.length);
   const picker = index.length > 1 && (
-    <label className="picker">Run
+    <label className="picker">模拟
       <select value={file} onChange={(e) => onPick(e.target.value)}>
         {index.map((r) => <option key={r.file} value={r.file}>{r.title}</option>)}
       </select>
@@ -53,10 +53,10 @@ function LiveApp() {
   if (!live.run) {
     return (
       <div className="wrap">
-        <h1>Live mode</h1>
+        <h1>实时模式</h1>
         <p>{live.status === "closed"
-          ? <>Could not reach the live server. Start it with <code>make live</code> (and <code>make dev</code>), then reload this page. Or <a href="./">watch a saved run</a>.</>
-          : "Connecting to the live server..."}</p>
+          ? <>无法连接实时服务器。请用 <code>make live</code>（以及 <code>make dev</code>）启动它，然后刷新本页。或者<a href="./">观看已保存的模拟</a>。</>
+          : "正在连接实时服务器……"}</p>
       </div>
     );
   }
@@ -77,8 +77,8 @@ function LiveMain({ live, run }: { live: Live; run: Run }) {
   };
   const extra = (
     <>
-      <span className={`livebadge ${live.status}`}>{live.status === "open" ? "● LIVE" : "Disconnected"}</span>
-      <button onClick={() => { live.start({ seed: Math.floor(Math.random() * 1000), source: "hand", speed }); setFollow(true); setPlayingState(true); }}>Restart</button>
+      <span className={`livebadge ${live.status}`}>{live.status === "open" ? "● 实时" : "已断开"}</span>
+      <button onClick={() => { live.start({ seed: Math.floor(Math.random() * 1000), source: "hand", speed }); setFollow(true); setPlayingState(true); }}>重新开始</button>
     </>
   );
   return (
@@ -98,7 +98,7 @@ function Main({ run, player, picker, storyAllowed, liveTotal, children }: MainPr
   const tick = Math.max(0, Math.min(run.ticks.length - 1, Math.floor(player.t || 0)));
   const evIdx = eventIndexAt(run.header.events, tick);
   const ev = run.header.events[evIdx];
-  const day = new Date(run.ticks[tick].day + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const day = new Date(run.ticks[tick].day + "T12:00").toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "short" });
   const story = useStory(run, player, tick, evIdx);
   const w = run.header.whatif;
 
@@ -106,16 +106,16 @@ function Main({ run, player, picker, storyAllowed, liveTotal, children }: MainPr
     <div className="wrap">
       <header>
         <div>
-          <h1>The Jensen Huang affair: a crowd simulation</h1>
-          <p className="sub">{run.header.config.n_traders.toLocaleString()} simulated traders react to the real news about Nvidia (NVDA), October to December 2026.</p>
+          <h1>黄仁勋风波：一场群体模拟</h1>
+          <p className="sub">{run.header.config.n_traders.toLocaleString("zh-CN")} 名模拟交易者对 2026 年 10 月至 12 月有关英伟达（NVDA）的真实新闻作出反应。</p>
         </div>
         <nav role="tablist">
-          <button role="tab" aria-selected={tab === "tug"} className={tab === "tug" ? "on" : ""} onClick={() => setTab("tug")}>Tug of war</button>
-          <button role="tab" aria-selected={tab === "stats"} className={tab === "stats" ? "on" : ""} onClick={() => setTab("stats")}>Stats</button>
+          <button role="tab" aria-selected={tab === "tug"} className={tab === "tug" ? "on" : ""} onClick={() => setTab("tug")}>拔河</button>
+          <button role="tab" aria-selected={tab === "stats"} className={tab === "stats" ? "on" : ""} onClick={() => setTab("stats")}>数据</button>
         </nav>
       </header>
 
-      {w && <div className="whatifnote"><b>What if:</b> {w.title}. {w.about}</div>}
+      {w && <div className="whatifnote"><b>假如：</b>{w.title}。{w.about}</div>}
 
       <div className="news">
         <span className="day">{day}</span>
@@ -129,7 +129,7 @@ function Main({ run, player, picker, storyAllowed, liveTotal, children }: MainPr
         {story.caption && (
           <div className="caption" role="status">
             <p>{story.caption}</p>
-            <div><button onClick={story.next}>{story.ended ? "Close" : "Next"}</button> <button className="ghost" onClick={story.stop}>Stop story</button></div>
+            <div><button onClick={story.next}>{story.ended ? "关闭" : "下一条"}</button> <button className="ghost" onClick={story.stop}>停止故事</button></div>
           </div>
         )}
       </div>
@@ -138,20 +138,20 @@ function Main({ run, player, picker, storyAllowed, liveTotal, children }: MainPr
         <button onClick={() => {
           if (!player.playing && tick >= run.ticks.length - 1 && !liveTotal) player.setT(0);
           player.setPlaying(!player.playing);
-        }}>{player.playing ? "Pause" : "Play"}</button>
-        {storyAllowed && <button className={story.on ? "on" : ""} onClick={story.on ? story.stop : story.start}>{story.on ? "Stop story" : "▶ Story mode"}</button>}
-        <label>Speed
+        }}>{player.playing ? "暂停" : "播放"}</button>
+        {storyAllowed && <button className={story.on ? "on" : ""} onClick={story.on ? story.stop : story.start}>{story.on ? "停止故事" : "▶ 故事模式"}</button>}
+        <label>速度
           <select value={player.speed} onChange={(e) => player.setSpeed(+e.target.value)}>
-            <option value={2}>Slow</option><option value={4}>Normal</option><option value={10}>Fast</option><option value={25}>Very fast</option>
+            <option value={2}>慢</option><option value={4}>正常</option><option value={10}>快</option><option value={25}>很快</option>
           </select>
         </label>
         {picker}
         <Timeline run={run} t={player.t} onSeek={player.setT} total={liveTotal} />
       </div>
       {children}
-      <p className="note">The story and the real prices come from news reports. The simulated price comes from the trader model; it shows how a crowd can react, not an exact forecast. {run.header.signals_source?.startsWith("llm:")
-          ? `Mood numbers for each news item were written by an LLM (${run.header.signals_source.slice(4)}) from the news text, once, before the simulation, then calibrated (see the Stats tab).`
-          : "Mood numbers for each news item are hand-typed."}</p>
+      <p className="note">故事和真实股价来自新闻报道。模拟股价来自交易者模型，它展示的是人群可能如何反应，而不是精确预测。{run.header.signals_source?.startsWith("llm:")
+          ? `每条新闻的情绪数值由大模型（${run.header.signals_source.slice(4)}）根据新闻文本给出，在模拟开始前只生成一次，然后经过校准（见“数据”标签页）。`
+          : "每条新闻的情绪数值是手动设定的。"}</p>
     </div>
   );
 }

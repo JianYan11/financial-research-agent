@@ -12,6 +12,7 @@ from pathlib import Path
 
 from .data import DATA_DIR, load_scenario
 from .run import Config, fact_checks, fit_report, run, write_run
+from .zh import zh
 
 RUNS_DIR = Path(__file__).resolve().parents[2] / "frontend" / "public" / "runs"
 
@@ -35,15 +36,15 @@ def main_seed() -> int:
 
 def build_index() -> list[dict]:
     """runs/index.json: the list of saved runs the website can show."""
-    out = [{"file": "runs/latest.json", "title": "The real story (hand-typed news numbers)",
-            "about": "The main run.", "kind": "main"}]
+    out = [{"file": "runs/latest.json", "title": zh("The real story (hand-typed news numbers)"),
+            "about": zh("The main run."), "kind": "main"}]
     if (RUNS_DIR / "llm.json").exists():
-        out.append({"file": "runs/llm.json", "title": "The real story (news read by an LLM)",
-                    "about": "Mood numbers written by an LLM, then calibrated.", "kind": "llm"})
+        out.append({"file": "runs/llm.json", "title": zh("The real story (news read by an LLM)"),
+                    "about": zh("Mood numbers written by an LLM, then calibrated."), "kind": "llm"})
     for spec in json.loads((DATA_DIR / "whatif.json").read_text())["runs"]:
         if (RUNS_DIR / f"whatif-{spec['id']}.json").exists():
-            out.append({"file": f"runs/whatif-{spec['id']}.json", "title": f"What if: {spec['title']}",
-                        "about": spec["about"], "kind": "whatif"})
+            out.append({"file": f"runs/whatif-{spec['id']}.json", "title": zh("What if: ") + zh(spec["title"]),
+                        "about": zh(spec["about"]), "kind": "whatif"})
     (RUNS_DIR / "index.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 
@@ -53,7 +54,7 @@ def main() -> None:
     for spec in json.loads((DATA_DIR / "whatif.json").read_text())["runs"]:
         sc = apply(load_scenario(cfg.ticks_per_day), spec)
         msgs = run(cfg, sc)
-        msgs[0]["whatif"] = {k: spec[k] for k in ("id", "title", "about")}
+        msgs[0]["whatif"] = {"id": spec["id"], "title": zh(spec["title"]), "about": zh(spec["about"])}
         msgs[0]["fit"] = fit_report(msgs)
         path = RUNS_DIR / f"whatif-{spec['id']}.json"
         write_run(msgs, path)

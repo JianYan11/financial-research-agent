@@ -19,6 +19,7 @@ from .data import Event, Scenario, load_scenario
 from .market import Market
 from .spread import build_network, hear_step, herd_step
 from .traders import SQUEEZE_JUMP, TRADER_TYPES, TYPE_KEYS
+from .zh import zh
 
 GENERIC_SAY = {1: ["Buying a bit", "Adding more"], -1: ["Selling", "Getting out"],
                0: ["Wait and see...", "Hmm..."]}
@@ -206,7 +207,7 @@ class Simulation:
                 quotes = ev.quotes.get(k)
                 say = rng.choice(quotes) if quotes else rng.choice(GENERIC_SAY[int(self.stance[i])])
             agents.append([int(round(self.mood[i] * 100)), int(self.stance[i]),
-                           int(self.heard[i]), None if say is None else str(say)])
+                           int(self.heard[i]), None if say is None else zh(str(say))])
 
         by_type, heard_by_type = {}, {}
         for i, k in enumerate(TYPE_KEYS):
@@ -245,19 +246,19 @@ class Simulation:
             "kind": "header", "version": 1, "ticker": sc.ticker,
             "config": asdict(self.cfg), "ticks_per_day": self.cfg.ticks_per_day,
             "n_ticks": len(sc.days) * self.cfg.ticks_per_day, "days": sc.days,
-            "types": [{"key": t["key"], "name": t["name"], "share": t["share"]}
+            "types": [{"key": t["key"], "name": zh(t["name"]), "share": t["share"]}
                       for t in TRADER_TYPES],
             "agents": [{"id": int(i), "type": TYPE_KEYS[self.type_idx[i]],
                         "influence": round(float(self.influence[i]), 2)} for i in self.display],
             "events": [event_entry(e) for e in sc.events],
             "real_prices": sc.real_prices,
-            "background": sc.background,
+            "background": [{**b, "why": zh(b.get("why"))} for b in sc.background],
             "start_price": sc.start_price,
         }
 
 
 def event_entry(e: Event) -> dict:
-    return {"id": e.id, "date": e.date, "title": e.title, "text": e.text, "status": e.status,
+    return {"id": e.id, "date": e.date, "title": zh(e.title), "text": zh(e.text), "status": e.status,
             "tick": e.tick}
 
 
@@ -340,19 +341,19 @@ def fact_checks(messages: list[dict]) -> list[dict]:
                              ("2026-11-20", "2026-11-23", 31.5, "Huang returns (Nov 23): big jump"),
                              ("2026-12-11", "2026-12-15", -6.5, "More affair reports (Dec 14-15): price falls")]:
         sim = move(a, b)
-        out.append({"check": what, "real": f"{real:+.1f}%", "sim": f"{sim:+.1f}%",
+        out.append({"check": zh(what), "real": f"{real:+.1f}%", "sim": f"{sim:+.1f}%",
                     "ok": bool(np.sign(sim) == np.sign(real))})
     sell, buy = close("2026-11-12")["stats"]["by_type"]["retail_us"]
-    out.append({"check": "Nov 12: small US investors mostly buy (Fidelity: about 5 buys for 1 sell)",
-                "real": "about 5 : 1", "sim": f"{buy / max(sell, 1e-3):.1f} : 1" if sell else "only buyers",
+    out.append({"check": zh("Nov 12: small US investors mostly buy (Fidelity: about 5 buys for 1 sell)"),
+                "real": zh("about 5 : 1"), "sim": f"{buy / max(sell, 1e-3):.1f} : 1" if sell else zh("only buyers"),
                 "ok": bool(buy > sell)})
     pnl = lambda d: close(d)["stats"]["short_pnl"]
     fall = pnl("2026-11-20") - pnl("2026-10-28")
-    out.append({"check": "Short sellers make money in the fall (Oct 29 to Nov 20)", "real": "gain",
-                "sim": "gain" if fall > 0 else "loss", "ok": bool(fall > 0)})
+    out.append({"check": zh("Short sellers make money in the fall (Oct 29 to Nov 20)"), "real": zh("gain"),
+                "sim": zh("gain" if fall > 0 else "loss"), "ok": bool(fall > 0)})
     squeeze = pnl("2026-11-23") - pnl("2026-11-20")
-    out.append({"check": "Short sellers lose money when Huang returns (Nov 23)", "real": "loss",
-                "sim": "loss" if squeeze < 0 else "gain", "ok": bool(squeeze < 0)})
+    out.append({"check": zh("Short sellers lose money when Huang returns (Nov 23)"), "real": zh("loss"),
+                "sim": zh("loss" if squeeze < 0 else "gain"), "ok": bool(squeeze < 0)})
     return out
 
 
