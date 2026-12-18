@@ -364,19 +364,22 @@ def write_run(messages: list[dict], path: Path) -> None:
 
 
 def scenario_for(source: str, cfg: Config, model: str | None = None, offline: bool = False,
-                 log=print) -> tuple[Scenario, str]:
-    """source: "hand" (hand-typed news numbers) or "llm" (calibrated LLM numbers)."""
+                 log=print, agents: int = 0) -> tuple[Scenario, str]:
+    """source: "hand" (hand-typed news numbers) or "llm" (calibrated LLM numbers).
+
+    agents > 0: the LLM numbers come from a panel of this many agents per trader type.
+    """
     scenario = load_scenario(cfg.ticks_per_day)
     if source == "hand":
         return scenario, "hand"
     from .calibrate import calibrate
     from .news_reader import DEFAULT_MODEL, read_news  # needs: pip install -e "backend[llm]"
     model = model or DEFAULT_MODEL
-    read_news(scenario.events, model=model, offline=offline, log=log)
+    read_news(scenario.events, model=model, offline=offline, log=log, agents=agents)
     scenario.events, notes = calibrate(scenario.events)
     for n in notes:
         log(f"  calibration: {n}")
-    return scenario, f"llm:{model}"
+    return scenario, f"llm:{model}" + (f":panel{agents}" if agents else "")
 
 
 def main() -> None:
@@ -390,11 +393,15 @@ def main() -> None:
                     help="let an LLM read the news (once, saved in data/llm_cache) "
                          "instead of the hand-typed numbers")
     ap.add_argument("--llm-model", default=None, help="Claude model for --llm")
+    ap.add_argument("--llm-agents", type=int, default=0,
+                    help="with --llm: ask a panel of this many agents per trader type about each "
+                         "news item, alone, and average them (0: one request per news item)")
     ap.add_argument("--offline", action="store_true",
                     help="with --llm: only use saved LLM answers, never call the API")
     args = ap.parse_args()
     cfg = Config(n_traders=args.traders)
-    scenario, source = scenario_for("llm" if args.llm else "hand", cfg, args.llm_model, args.offline)
+    scenario, source = scenario_for("llm" if args.llm else "hand", cfg, args.llm_model, args.offline,
+                                    agents=args.llm_agents)
 
     band = seed_range(cfg, scenario, range(1, args.seeds + 1)) if args.seeds > 1 else None
     seed = args.seed if args.seed is not None else (typical_seed(band) if band else Config.seed)

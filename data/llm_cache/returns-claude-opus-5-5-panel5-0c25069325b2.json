@@ -1,0 +1,357 @@
+{
+ "signals": {
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "retail_us": [
+   0.71,
+   0.15
+  ],
+  "retail_foreign": [
+   0.59,
+   0.134
+  ],
+  "options": [
+   0.68,
+   0.142
+  ],
+  "short": [
+   0.65,
+   0.136
+  ],
+  "hedge_fund": [
+   0.58,
+   0.134
+  ],
+  "active_fund": [
+   0.56,
+   0.13
+  ],
+  "crypto_24h": [
+   0.64,
+   0.14
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "Jensen's back, baby!",
+   "Jensen's back, finally!",
+   "Jensen's back, holding!"
+  ],
+  "retail_foreign": [
+   "Jensen's back, phew!",
+   "Huang is back, nice!",
+   "Too fast, I wait."
+  ],
+  "options": [
+   "The boss is back!",
+   "Jensen's back, calls now!",
+   "Jensen's back, phew!"
+  ],
+  "short": [
+   "Ouch, he's back.",
+   "Ouch, cover now!",
+   "Not shorting this now."
+  ],
+  "hedge_fund": [
+   "Huang's back, cover shorts!",
+   "He's back, buy now!",
+   "He's back, phew!"
+  ],
+  "active_fund": [
+   "Leader back, relief.",
+   "Jensen's back. Good.",
+   "Leader's back, still cautious"
+  ],
+  "crypto_24h": [
+   "Jensen's back, phew!",
+   "Jensen's back, buying!",
+   "Phew, he's back!"
+  ]
+ },
+ "spread": {
+  "retail_us": [
+   0.066,
+   0.019
+  ],
+  "retail_foreign": [
+   0.111,
+   0.0102
+  ],
+  "options": [
+   0.068,
+   0.0098
+  ],
+  "short": [
+   0.063,
+   0.008
+  ],
+  "hedge_fund": [
+   0.04,
+   0.0102
+  ],
+  "active_fund": [
+   0.058,
+   0.011
+  ],
+  "crypto_24h": [
+   0.049,
+   0.0089
+  ]
+ },
+ "event": "returns",
+ "model": "claude-opus-5-5",
+ "agents": 5,
+ "usage": [
+  46959,
+  1193
+ ],
+ "personas": {
+  "retail_us": [
+   "Person 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; cautious, hates losses; watches the price more than the news; owns none right now.",
+   "Person 3: holds for a few months; calm, middle of the road; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; bold, likes big bets; reads headlines on social media; owns none right now.",
+   "Person 5: holds for years; calm, middle of the road; reads headlines on social media; owns a lot of the stock."
+  ],
+  "retail_foreign": [
+   "Person 1: holds for a few months; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 2: trades within days; calm, middle of the road; reads headlines on social media; owns a little of the stock.",
+   "Person 3: holds for years; cautious, hates losses; reads full news reports; owns none right now.",
+   "Person 4: holds for a few months; calm, middle of the road; reads full news reports; owns a lot of the stock.",
+   "Person 5: trades within days; bold, likes big bets; listens to friends and online forums; owns a little of the stock."
+  ],
+  "options": [
+   "Person 1: holds for a few months; calm, middle of the road; reads full news reports; owns a little of the stock.",
+   "Person 2: trades within days; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 4: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 5: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ],
+  "short": [
+   "Person 1: holds for years; calm, middle of the road; reads full news reports; has a big short position.",
+   "Person 2: holds for a few months; bold, likes big bets; listens to friends and online forums; has a small short position.",
+   "Person 3: trades within days; cautious, hates losses; watches the price more than the news; has no position yet.",
+   "Person 4: holds for years; bold, likes big bets; watches the price more than the news; has a big short position.",
+   "Person 5: holds for a few months; cautious, hates losses; reads headlines on social media; has no position yet."
+  ],
+  "hedge_fund": [
+   "Person 1: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 2: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 3: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 4: holds for years; bold, likes big bets; reads headlines on social media; owns a little of the stock.",
+   "Person 5: holds for a few months; cautious, hates losses; reads full news reports; owns none right now."
+  ],
+  "active_fund": [
+   "Person 1: trades within days; cautious, hates losses; reads full news reports; owns a lot of the stock.",
+   "Person 2: holds for years; bold, likes big bets; reads full news reports; owns a little of the stock.",
+   "Person 3: holds for a few months; cautious, hates losses; listens to friends and online forums; owns none right now.",
+   "Person 4: trades within days; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 5: holds for years; cautious, hates losses; watches the price more than the news; owns a little of the stock."
+  ],
+  "crypto_24h": [
+   "Person 1: trades within days; cautious, hates losses; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for a few months; cautious, hates losses; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; calm, middle of the road; watches the price more than the news; owns a little of the stock.",
+   "Person 5: holds for years; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ]
+ },
+ "answers": {
+  "retail_us": [
+   {
+    "mood": 0.75,
+    "value": 0.15,
+    "quote": "Jensen's back, baby!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.12,
+    "quote": "Jensen's back, finally!"
+   },
+   {
+    "mood": 0.7,
+    "value": 0.15,
+    "quote": "Jensen's back, holding!"
+   },
+   {
+    "mood": 0.8,
+    "value": 0.18,
+    "quote": "Jensen's back, buying!"
+   },
+   {
+    "mood": 0.7,
+    "value": 0.15,
+    "quote": "Jensen's back, baby!"
+   }
+  ],
+  "retail_foreign": [
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Jensen's back, phew!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.14,
+    "quote": "Huang is back, nice!"
+   },
+   {
+    "mood": 0.4,
+    "value": 0.12,
+    "quote": "Too fast, I wait."
+   },
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Huang is back, relief!"
+   },
+   {
+    "mood": 0.75,
+    "value": 0.15,
+    "quote": "Jensen's back, buy!"
+   }
+  ],
+  "options": [
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "The boss is back!"
+   },
+   {
+    "mood": 0.75,
+    "value": 0.15,
+    "quote": "Jensen's back, calls now!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Jensen's back, phew!"
+   },
+   {
+    "mood": 0.75,
+    "value": 0.15,
+    "quote": "He's back, squeeze on!"
+   },
+   {
+    "mood": 0.7,
+    "value": 0.15,
+    "quote": "He's back! Phew."
+   }
+  ],
+  "short": [
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Ouch, he's back."
+   },
+   {
+    "mood": 0.7,
+    "value": 0.14,
+    "quote": "Ouch, cover now!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Not shorting this now."
+   },
+   {
+    "mood": 0.75,
+    "value": 0.15,
+    "quote": "Ouch, squeeze is on"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Not shorting this now."
+   }
+  ],
+  "hedge_fund": [
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Huang's back, cover shorts!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.15,
+    "quote": "He's back, buy now!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.14,
+    "quote": "He's back, phew!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Jensen's back, baby!"
+   },
+   {
+    "mood": 0.5,
+    "value": 0.12,
+    "quote": "Good, but SEC lingers"
+   }
+  ],
+  "active_fund": [
+   {
+    "mood": 0.6,
+    "value": 0.12,
+    "quote": "Leader back, relief."
+   },
+   {
+    "mood": 0.6,
+    "value": 0.15,
+    "quote": "Jensen's back. Good."
+   },
+   {
+    "mood": 0.45,
+    "value": 0.12,
+    "quote": "Leader's back, still cautious"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Leader's back, good."
+   },
+   {
+    "mood": 0.55,
+    "value": 0.13,
+    "quote": "Good, Jensen's back."
+   }
+  ],
+  "crypto_24h": [
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Jensen's back, phew!"
+   },
+   {
+    "mood": 0.7,
+    "value": 0.15,
+    "quote": "Jensen's back, buying!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.13,
+    "quote": "Phew, he's back!"
+   },
+   {
+    "mood": 0.6,
+    "value": 0.14,
+    "quote": "He's back, nice bounce"
+   },
+   {
+    "mood": 0.7,
+    "value": 0.15,
+    "quote": "Jensen's back, phew!"
+   }
+  ]
+ },
+ "prompt_example": "Earlier news, oldest first:\n- Nvidia stock hits a record high: Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n- First report about the CEO: The New York Times reports Jensen Huang had a close relationship with a woman linked to a company suspected of sending Nvidia chips to China.\n- Spy claims in the news: Reports say a secret US memo called her a Chinese spy. This is not proven. China says the claims are groundless.\n- Huang admits an affair: On a Sunday, Huang apologizes to staff. The board starts an investigation. The stock market is closed, but crypto traders can trade NVDA all day. One trader opens a 10x short worth about [a price] million.\n- Lawsuit, stock opens down 8%: Investors file a lawsuit. The stock closes at [a price], down [a %], on a day the wider market rose. Nvidia loses [a price] billion of value in one day.\n- Huang resigns as CEO: The board accepts his resignation. Colette Kress becomes interim CEO. Small investors rush in to buy the drop: about 5 buy orders for every sell order at Fidelity.\n- Report of an SEC look at accounting: Reuters reports, citing unnamed sources, that the US market regulator is looking at Nvidia's accounting. The stock falls [a %] in one day. Worst week since October 2008.\n\nNEW NEWS (confirmed): Huang comes back as CEO. After President Trump posts that Huang should return, the board brings him back. The stock jumps [a %] to [a price]. Short sellers rush to buy back (a short squeeze).\n\nWho you are: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\nPerson 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock."
+}

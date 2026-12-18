@@ -1,0 +1,357 @@
+{
+ "signals": {
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "retail_us": [
+   -0.15,
+   -0.05
+  ],
+  "retail_foreign": [
+   -0.49,
+   -0.074
+  ],
+  "options": [
+   -0.5,
+   -0.074
+  ],
+  "short": [
+   -0.55,
+   -0.076
+  ],
+  "hedge_fund": [
+   -0.52,
+   -0.076
+  ],
+  "active_fund": [
+   -0.46,
+   -0.07
+  ],
+  "crypto_24h": [
+   -0.47,
+   -0.068
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "Ouch, maybe a dip?",
+   "Too risky, waiting.",
+   "Ouch, holding steady."
+  ],
+  "retail_foreign": [
+   "Should I sell now?",
+   "Ouch, lawsuit now?",
+   "Wait, not buying yet."
+  ],
+  "options": [
+   "Lawsuit adds real pain",
+   "Puts are printing!",
+   "Ouch, lawsuit now?"
+  ],
+  "short": [
+   "Lawsuit adds pressure. Holding.",
+   "Told you, keep shorting!",
+   "Trend's down, wait."
+  ],
+  "hedge_fund": [
+   "Cut risk now.",
+   "Cut it, too risky",
+   "Cut it now."
+  ],
+  "active_fund": [
+   "Leadership risk is real.",
+   "Too risky. Staying out.",
+   "This hurts. Watching closely."
+  ],
+  "crypto_24h": [
+   "Ouch, selling some now",
+   "Wait, then buy cheap?",
+   "Ouch, cutting some now."
+  ]
+ },
+ "spread": {
+  "retail_us": [
+   0.253,
+   0.0126
+  ],
+  "retail_foreign": [
+   0.097,
+   0.0049
+  ],
+  "options": [
+   0.071,
+   0.0049
+  ],
+  "short": [
+   0.055,
+   0.0049
+  ],
+  "hedge_fund": [
+   0.06,
+   0.0049
+  ],
+  "active_fund": [
+   0.02,
+   0.0
+  ],
+  "crypto_24h": [
+   0.081,
+   0.0075
+  ]
+ },
+ "event": "lawsuit",
+ "model": "claude-opus-5-5",
+ "agents": 5,
+ "usage": [
+  39399,
+  1269
+ ],
+ "personas": {
+  "retail_us": [
+   "Person 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; cautious, hates losses; watches the price more than the news; owns none right now.",
+   "Person 3: holds for a few months; calm, middle of the road; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; bold, likes big bets; reads headlines on social media; owns none right now.",
+   "Person 5: holds for years; calm, middle of the road; reads headlines on social media; owns a lot of the stock."
+  ],
+  "retail_foreign": [
+   "Person 1: holds for a few months; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 2: trades within days; calm, middle of the road; reads headlines on social media; owns a little of the stock.",
+   "Person 3: holds for years; cautious, hates losses; reads full news reports; owns none right now.",
+   "Person 4: holds for a few months; calm, middle of the road; reads full news reports; owns a lot of the stock.",
+   "Person 5: trades within days; bold, likes big bets; listens to friends and online forums; owns a little of the stock."
+  ],
+  "options": [
+   "Person 1: holds for a few months; calm, middle of the road; reads full news reports; owns a little of the stock.",
+   "Person 2: trades within days; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 4: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 5: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ],
+  "short": [
+   "Person 1: holds for years; calm, middle of the road; reads full news reports; has a big short position.",
+   "Person 2: holds for a few months; bold, likes big bets; listens to friends and online forums; has a small short position.",
+   "Person 3: trades within days; cautious, hates losses; watches the price more than the news; has no position yet.",
+   "Person 4: holds for years; bold, likes big bets; watches the price more than the news; has a big short position.",
+   "Person 5: holds for a few months; cautious, hates losses; reads headlines on social media; has no position yet."
+  ],
+  "hedge_fund": [
+   "Person 1: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 2: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 3: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 4: holds for years; bold, likes big bets; reads headlines on social media; owns a little of the stock.",
+   "Person 5: holds for a few months; cautious, hates losses; reads full news reports; owns none right now."
+  ],
+  "active_fund": [
+   "Person 1: trades within days; cautious, hates losses; reads full news reports; owns a lot of the stock.",
+   "Person 2: holds for years; bold, likes big bets; reads full news reports; owns a little of the stock.",
+   "Person 3: holds for a few months; cautious, hates losses; listens to friends and online forums; owns none right now.",
+   "Person 4: trades within days; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 5: holds for years; cautious, hates losses; watches the price more than the news; owns a little of the stock."
+  ],
+  "crypto_24h": [
+   "Person 1: trades within days; cautious, hates losses; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for a few months; cautious, hates losses; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; calm, middle of the road; watches the price more than the news; owns a little of the stock.",
+   "Person 5: holds for years; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ]
+ },
+ "answers": {
+  "retail_us": [
+   {
+    "mood": -0.2,
+    "value": -0.04,
+    "quote": "Ouch, maybe a dip?"
+   },
+   {
+    "mood": -0.3,
+    "value": -0.06,
+    "quote": "Too risky, waiting."
+   },
+   {
+    "mood": -0.3,
+    "value": -0.06,
+    "quote": "Ouch, holding steady."
+   },
+   {
+    "mood": 0.35,
+    "value": -0.03,
+    "quote": "Dip! Buying calls now"
+   },
+   {
+    "mood": -0.3,
+    "value": -0.06,
+    "quote": "Ouch, still holding."
+   }
+  ],
+  "retail_foreign": [
+   {
+    "mood": -0.6,
+    "value": -0.08,
+    "quote": "Should I sell now?"
+   },
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Ouch, lawsuit now?"
+   },
+   {
+    "mood": -0.35,
+    "value": -0.07,
+    "quote": "Wait, not buying yet."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Ouch, lawsuit now."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.08,
+    "quote": "Ouch, sell fast?"
+   }
+  ],
+  "options": [
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Lawsuit adds real pain"
+   },
+   {
+    "mood": -0.55,
+    "value": -0.08,
+    "quote": "Puts are printing!"
+   },
+   {
+    "mood": -0.4,
+    "value": -0.07,
+    "quote": "Ouch, lawsuit now?"
+   },
+   {
+    "mood": -0.5,
+    "value": -0.07,
+    "quote": "Ouch, puts time!"
+   },
+   {
+    "mood": -0.6,
+    "value": -0.08,
+    "quote": "Ouch, cut some now"
+   }
+  ],
+  "short": [
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Lawsuit adds pressure. Holding."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.08,
+    "quote": "Told you, keep shorting!"
+   },
+   {
+    "mood": -0.55,
+    "value": -0.07,
+    "quote": "Trend's down, wait."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.08,
+    "quote": "Told you. Stay short."
+   },
+   {
+    "mood": -0.55,
+    "value": -0.08,
+    "quote": "Lawsuit now. Shorting soon."
+   }
+  ],
+  "hedge_fund": [
+   {
+    "mood": -0.55,
+    "value": -0.08,
+    "quote": "Cut risk now."
+   },
+   {
+    "mood": -0.55,
+    "value": -0.08,
+    "quote": "Cut it, too risky"
+   },
+   {
+    "mood": -0.6,
+    "value": -0.08,
+    "quote": "Cut it now."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Ouch, but holding."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Staying out for now"
+   }
+  ],
+  "active_fund": [
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Leadership risk is real."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Leadership risk is real."
+   },
+   {
+    "mood": -0.5,
+    "value": -0.07,
+    "quote": "Too risky. Staying out."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "Leadership risk is real."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.07,
+    "quote": "This hurts. Watching closely."
+   }
+  ],
+  "crypto_24h": [
+   {
+    "mood": -0.55,
+    "value": -0.07,
+    "quote": "Ouch, selling some now"
+   },
+   {
+    "mood": -0.4,
+    "value": -0.06,
+    "quote": "Wait, then buy cheap?"
+   },
+   {
+    "mood": -0.55,
+    "value": -0.08,
+    "quote": "Ouch, cutting some now."
+   },
+   {
+    "mood": -0.35,
+    "value": -0.06,
+    "quote": "Ouch, trimming a bit"
+   },
+   {
+    "mood": -0.5,
+    "value": -0.07,
+    "quote": "This hurts. Holding though."
+   }
+  ]
+ },
+ "prompt_example": "Earlier news, oldest first:\n- Nvidia stock hits a record high: Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n- First report about the CEO: The New York Times reports Jensen Huang had a close relationship with a woman linked to a company suspected of sending Nvidia chips to China.\n- Spy claims in the news: Reports say a secret US memo called her a Chinese spy. This is not proven. China says the claims are groundless.\n- Huang admits an affair: On a Sunday, Huang apologizes to staff. The board starts an investigation. The stock market is closed, but crypto traders can trade NVDA all day. One trader opens a 10x short worth about [a price] million.\n\nNEW NEWS (confirmed): Lawsuit, stock opens down 8%. Investors file a lawsuit. The stock closes at [a price], down [a %], on a day the wider market rose. Nvidia loses [a price] billion of value in one day.\n\nWho you are: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\nPerson 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock."
+}

@@ -57,3 +57,45 @@ def test_read_news_calls_once_then_uses_saved_answers(tmp_path, monkeypatch):
 def test_offline_without_saved_answers_fails(tmp_path):
     with pytest.raises(RuntimeError):
         nr.read_news(load_scenario(10).events, cache_dir=tmp_path, offline=True, log=lambda *_: None)
+
+
+class FakeAgentClient:
+    """Answers as one agent: mood -0.2 for the first person of a type, -0.6 for the others."""
+
+    def __init__(self):
+        self.calls = 0
+        self.messages = self
+
+    def parse(self, **kw):
+        self.calls += 1
+        first = "Person 1:" in kw["messages"][0]["content"]
+        a = nr.AgentReading(mood=-0.2 if first else -0.6, value=-0.1, quote="Sell!" if first else "Hold")
+        return SimpleNamespace(stop_reason="end_turn", parsed_output=a,
+                               usage=SimpleNamespace(input_tokens=400, output_tokens=60))
+
+
+def test_personas_of_a_type_are_all_different():
+    for k in TYPE_KEYS:
+        people = [nr.persona(k, i).split(": ", 1)[1] for i in range(108)]
+        assert len(set(people)) == 108
+
+
+def test_panel_asks_each_agent_alone_and_averages(tmp_path, monkeypatch):
+    fake = FakeAgentClient()
+    monkeypatch.setitem(__import__("sys").modules, "anthropic",
+                        SimpleNamespace(Anthropic=lambda **_: fake))
+    events = load_scenario(10).events
+    nr.read_news(events, cache_dir=tmp_path, agents=3, log=lambda *_: None)
+    asked = [k for k in TYPE_KEYS if k not in nr.FIXED_TYPES]
+    assert fake.calls == len(events) * len(asked) * 3
+    assert events[0].signals["short"] == [round((-0.2 - 0.6 - 0.6) / 3, 3), -0.1]
+    assert events[0].signals["index_fund"] == [0.0, 0.0]
+    assert events[0].quotes["short"] == ["Sell!", "Hold"]
+    assert len(list(tmp_path.glob("*panel3*.json"))) == len(events)
+    p = nr.build_agent_prompt(events, 2, "short", 0)
+    assert "2026" not in p and events[3].title not in p
+
+    again = load_scenario(10).events
+    nr.read_news(again, cache_dir=tmp_path, agents=3, offline=True, log=lambda *_: None)
+    assert fake.calls == len(events) * len(asked) * 3  # no new calls
+    assert again[4].signals == events[4].signals

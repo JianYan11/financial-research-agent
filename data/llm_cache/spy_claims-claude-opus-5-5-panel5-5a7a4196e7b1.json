@@ -1,0 +1,357 @@
+{
+ "signals": {
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "retail_us": [
+   -0.17,
+   -0.032
+  ],
+  "retail_foreign": [
+   -0.42,
+   -0.052
+  ],
+  "options": [
+   -0.39,
+   -0.038
+  ],
+  "short": [
+   -0.44,
+   -0.052
+  ],
+  "hedge_fund": [
+   -0.46,
+   -0.052
+  ],
+  "active_fund": [
+   -0.36,
+   -0.04
+  ],
+  "crypto_24h": [
+   -0.42,
+   -0.042
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "Just rumors, holding tight",
+   "Waiting, not buying yet",
+   "Just rumors, holding tight."
+  ],
+  "retail_foreign": [
+   "Spy? This is scary.",
+   "Spy talk? Hmm, careful.",
+   "Not buying yet."
+  ],
+  "options": [
+   "Spy talk? Hmm.",
+   "Buying puts now!",
+   "Not proven yet. Holding."
+  ],
+  "short": [
+   "Spy talk. Watching closely.",
+   "Spy story? Short more!",
+   "Watching for a crack."
+  ],
+  "hedge_fund": [
+   "Too risky, trimming now",
+   "Trim now, ask later.",
+   "Too risky. Trimming now."
+  ],
+  "active_fund": [
+   "Too close for comfort.",
+   "Unproven, but worrying.",
+   "Glad I'm out."
+  ],
+  "crypto_24h": [
+   "Spy talk? Selling some.",
+   "Spy rumor? Wait, buy dip.",
+   "Spy talk? Trimming some."
+  ]
+ },
+ "spread": {
+  "retail_us": [
+   0.211,
+   0.004
+  ],
+  "retail_foreign": [
+   0.108,
+   0.0147
+  ],
+  "options": [
+   0.058,
+   0.004
+  ],
+  "short": [
+   0.066,
+   0.0117
+  ],
+  "hedge_fund": [
+   0.08,
+   0.0117
+  ],
+  "active_fund": [
+   0.037,
+   0.0
+  ],
+  "crypto_24h": [
+   0.068,
+   0.0098
+  ]
+ },
+ "event": "spy_claims",
+ "model": "claude-opus-5-5",
+ "agents": 5,
+ "usage": [
+  33974,
+  1273
+ ],
+ "personas": {
+  "retail_us": [
+   "Person 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; cautious, hates losses; watches the price more than the news; owns none right now.",
+   "Person 3: holds for a few months; calm, middle of the road; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; bold, likes big bets; reads headlines on social media; owns none right now.",
+   "Person 5: holds for years; calm, middle of the road; reads headlines on social media; owns a lot of the stock."
+  ],
+  "retail_foreign": [
+   "Person 1: holds for a few months; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 2: trades within days; calm, middle of the road; reads headlines on social media; owns a little of the stock.",
+   "Person 3: holds for years; cautious, hates losses; reads full news reports; owns none right now.",
+   "Person 4: holds for a few months; calm, middle of the road; reads full news reports; owns a lot of the stock.",
+   "Person 5: trades within days; bold, likes big bets; listens to friends and online forums; owns a little of the stock."
+  ],
+  "options": [
+   "Person 1: holds for a few months; calm, middle of the road; reads full news reports; owns a little of the stock.",
+   "Person 2: trades within days; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 4: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 5: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ],
+  "short": [
+   "Person 1: holds for years; calm, middle of the road; reads full news reports; has a big short position.",
+   "Person 2: holds for a few months; bold, likes big bets; listens to friends and online forums; has a small short position.",
+   "Person 3: trades within days; cautious, hates losses; watches the price more than the news; has no position yet.",
+   "Person 4: holds for years; bold, likes big bets; watches the price more than the news; has a big short position.",
+   "Person 5: holds for a few months; cautious, hates losses; reads headlines on social media; has no position yet."
+  ],
+  "hedge_fund": [
+   "Person 1: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 2: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 3: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 4: holds for years; bold, likes big bets; reads headlines on social media; owns a little of the stock.",
+   "Person 5: holds for a few months; cautious, hates losses; reads full news reports; owns none right now."
+  ],
+  "active_fund": [
+   "Person 1: trades within days; cautious, hates losses; reads full news reports; owns a lot of the stock.",
+   "Person 2: holds for years; bold, likes big bets; reads full news reports; owns a little of the stock.",
+   "Person 3: holds for a few months; cautious, hates losses; listens to friends and online forums; owns none right now.",
+   "Person 4: trades within days; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 5: holds for years; cautious, hates losses; watches the price more than the news; owns a little of the stock."
+  ],
+  "crypto_24h": [
+   "Person 1: trades within days; cautious, hates losses; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for a few months; cautious, hates losses; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; calm, middle of the road; watches the price more than the news; owns a little of the stock.",
+   "Person 5: holds for years; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ]
+ },
+ "answers": {
+  "retail_us": [
+   {
+    "mood": -0.3,
+    "value": -0.03,
+    "quote": "Just rumors, holding tight"
+   },
+   {
+    "mood": -0.3,
+    "value": -0.04,
+    "quote": "Waiting, not buying yet"
+   },
+   {
+    "mood": -0.25,
+    "value": -0.03,
+    "quote": "Just rumors, holding tight."
+   },
+   {
+    "mood": 0.25,
+    "value": -0.03,
+    "quote": "Dip incoming, buying!"
+   },
+   {
+    "mood": -0.25,
+    "value": -0.03,
+    "quote": "Not proven. Holding on."
+   }
+  ],
+  "retail_foreign": [
+   {
+    "mood": -0.55,
+    "value": -0.07,
+    "quote": "Spy? This is scary."
+   },
+   {
+    "mood": -0.35,
+    "value": -0.04,
+    "quote": "Spy talk? Hmm, careful."
+   },
+   {
+    "mood": -0.35,
+    "value": -0.04,
+    "quote": "Not buying yet."
+   },
+   {
+    "mood": -0.3,
+    "value": -0.04,
+    "quote": "Not proven yet, careful."
+   },
+   {
+    "mood": -0.55,
+    "value": -0.07,
+    "quote": "Spy?! Selling now!"
+   }
+  ],
+  "options": [
+   {
+    "mood": -0.35,
+    "value": -0.04,
+    "quote": "Spy talk? Hmm."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.04,
+    "quote": "Buying puts now!"
+   },
+   {
+    "mood": -0.3,
+    "value": -0.03,
+    "quote": "Not proven yet. Holding."
+   },
+   {
+    "mood": -0.4,
+    "value": -0.04,
+    "quote": "Spy talk? Buying puts."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.04,
+    "quote": "Spy talk? Hedging now."
+   }
+  ],
+  "short": [
+   {
+    "mood": -0.4,
+    "value": -0.04,
+    "quote": "Spy talk. Watching closely."
+   },
+   {
+    "mood": -0.55,
+    "value": -0.07,
+    "quote": "Spy story? Short more!"
+   },
+   {
+    "mood": -0.35,
+    "value": -0.04,
+    "quote": "Watching for a crack."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.06,
+    "quote": "Spy story? Stay short."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.05,
+    "quote": "Spy story? Watching closely."
+   }
+  ],
+  "hedge_fund": [
+   {
+    "mood": -0.45,
+    "value": -0.06,
+    "quote": "Too risky, trimming now"
+   },
+   {
+    "mood": -0.45,
+    "value": -0.05,
+    "quote": "Trim now, ask later."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.07,
+    "quote": "Too risky. Trimming now."
+   },
+   {
+    "mood": -0.35,
+    "value": -0.04,
+    "quote": "Messy, but holding"
+   },
+   {
+    "mood": -0.45,
+    "value": -0.04,
+    "quote": "Glad I'm out."
+   }
+  ],
+  "active_fund": [
+   {
+    "mood": -0.4,
+    "value": -0.04,
+    "quote": "Too close for comfort."
+   },
+   {
+    "mood": -0.35,
+    "value": -0.04,
+    "quote": "Unproven, but worrying."
+   },
+   {
+    "mood": -0.4,
+    "value": -0.04,
+    "quote": "Glad I'm out."
+   },
+   {
+    "mood": -0.35,
+    "value": -0.04,
+    "quote": "Not proven. Watching closely."
+   },
+   {
+    "mood": -0.3,
+    "value": -0.04,
+    "quote": "Not proven. Watching closely."
+   }
+  ],
+  "crypto_24h": [
+   {
+    "mood": -0.5,
+    "value": -0.04,
+    "quote": "Spy talk? Selling some."
+   },
+   {
+    "mood": -0.4,
+    "value": -0.04,
+    "quote": "Spy rumor? Wait, buy dip."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.06,
+    "quote": "Spy talk? Trimming some."
+   },
+   {
+    "mood": -0.3,
+    "value": -0.03,
+    "quote": "Unproven, but watching closely"
+   },
+   {
+    "mood": -0.45,
+    "value": -0.04,
+    "quote": "Spy claims? Not good."
+   }
+  ]
+ },
+ "prompt_example": "Earlier news, oldest first:\n- Nvidia stock hits a record high: Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n- First report about the CEO: The New York Times reports Jensen Huang had a close relationship with a woman linked to a company suspected of sending Nvidia chips to China.\n\nNEW NEWS (alleged): Spy claims in the news. Reports say a secret US memo called her a Chinese spy. This is not proven. China says the claims are groundless.\n\nWho you are: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\nPerson 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock."
+}
