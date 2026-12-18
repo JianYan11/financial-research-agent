@@ -26,7 +26,7 @@ from .traders import TRADER_TYPES
 
 DEFAULT_MODEL = "claude-haiku-5-5"
 CACHE_DIR = DATA_DIR / "llm_cache"
-PROMPT_VERSION = 2  # change this when the prompt changes, so old answers are not reused
+PROMPT_VERSION = 1  # change this when the prompt changes, so old answers are not reused
 
 TYPE_NOTES = {
     "retail_us": "Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.",
@@ -43,14 +43,9 @@ TYPE_NOTES = {
 SYSTEM = """You help a stock market simulation. You read one news item about a large US chip company and say how each kind of trader probably feels about it at that moment.
 
 Give, for each trader type:
-- mood: how this NEW news changes what they expect the price to do next, from -1 (sure it will fall) to +1 (sure it will rise). Score only the change this news brings, not how good the general situation already is: news that only describes how things stand, with nothing new, gets a mood near 0.
-- value: how much this NEW news changes what this type thinks one share is really worth, as a fraction. -0.05 means 5% less. Use this scale:
-  - small or unconfirmed news, or news traders already expected: 0 to 0.04 either way
-  - confirmed, serious news about the CEO or the company: 0.05 to 0.12
-  - very big news, such as an official finding against the company, the CEO leaving or coming back, or a scandal that clearly grows: 0.12 to 0.25
+- mood: from -1 (sure the price will fall) to +1 (sure it will rise). 0 means no change.
+- value: how much this type changes what they think one share is really worth, as a fraction. -0.05 means 5% less. Most news moves this between -0.15 and +0.15.
 - quotes: 1 to 3 very short speech-bubble lines (at most 4 words each) this trader might say. Use simple words.
-
-Use the whole scale. Traders who react strongly by nature (short sellers, options traders, 24-hour crypto traders) should get stronger mood than slow, long-term funds, and big news should get a mood of 0.6 or more in size for them. Do not soften the numbers to be safe: a too-small number is as wrong as a too-big one.
 
 Judge only from the news given. Do not use any knowledge of what happened later. Index funds and market makers usually have mood 0 and value 0."""
 

@@ -16,15 +16,33 @@ export default function Stats({ run, t, onSeek }: Props) {
   const ev = header.events[eventIndexAt(header.events, tick)];
   const dayLabel = (i: number) => ticks[i]?.day.slice(5) ?? "";
 
+  // Range of closing prices over many random seeds, spread over the ticks of each day
+  const band = useMemo(() => {
+    const r = header.seed_range;
+    if (!r) return null;
+    const tpd = header.ticks_per_day;
+    const at = (arr: number[], i: number) => {
+      const x = (i + 1) / tpd - 1, d0 = Math.max(0, Math.floor(x)), d1 = Math.min(arr.length - 1, d0 + 1);
+      const k = Math.max(0, Math.min(1, x - d0));
+      return Math.round((arr[d0] + (arr[d1] - arr[d0]) * k) * 100) / 100;
+    };
+    const lo = ticks.map((_, i) => at(r.p10, i));
+    return { lo, width: ticks.map((_, i) => Math.round((at(r.p90, i) - lo[i]) * 100) / 100), n: r.seeds.length };
+  }, [run]);
+
   // 1. Price: simulated vs real
   const priceOpt = useMemo(() => ({
     textStyle: TEXT, animation: false,
     grid: { left: 50, right: 90, top: 30, bottom: 30 },
-    legend: { top: 0, data: ["Simulated price", "Real closing price"], textStyle: TEXT },
+    legend: { top: 0, data: ["Simulated price", "Real closing price", ...(band ? [`Range over ${band.n} random runs`] : [])], textStyle: TEXT },
     tooltip: { trigger: "axis", valueFormatter: (v: number) => (v == null ? "-" : `$${v.toFixed(2)}`) },
     xAxis: { type: "category", data: ticks.map((_, i) => i), ...AXIS, axisLabel: { color: COLORS.dim, formatter: (v: string) => dayLabel(+v), interval: header.ticks_per_day * 10 - 1 } },
     yAxis: { type: "value", min: 90, max: 260, ...AXIS, axisLabel: { color: COLORS.dim, formatter: "${value}" } },
     series: [
+      ...(band ? [
+        { name: "band-lo", type: "line", data: band.lo, stack: "band", showSymbol: false, lineStyle: { opacity: 0 }, silent: true, tooltip: { show: false } },
+        { name: `Range over ${band.n} random runs`, type: "line", data: band.width, stack: "band", showSymbol: false, lineStyle: { opacity: 0 }, areaStyle: { color: "#257de0", opacity: 0.13 }, itemStyle: { color: "#9cc4ef" }, silent: true, tooltip: { show: false } },
+      ] : []),
       { name: "Future (not played yet)", type: "line", data: ticks.map((m) => m.price), showSymbol: false, lineStyle: { width: 2, color: COLORS.grid }, silent: true, tooltip: { show: false } },
       {
         name: "Simulated price", type: "line", data: ticks.map((m, i) => (i <= tick ? m.price : null)), showSymbol: false,
@@ -156,6 +174,36 @@ export default function Stats({ run, t, onSeek }: Props) {
           <h3>Who wants to sell and who wants to buy</h3>
           <p className="hint">Share of each trader type, right now.</p>
           <Chart option={flowOpt} height={240} label="Selling and buying share by trader type" />
+        </section>
+      </div>
+      <div className="two">
+        <section>
+          <h3>How close to the real price?</h3>
+          <p className="hint">Gap between the simulated and the real closing price, on days with a known real price.</p>
+          {header.fit && (
+            <table className="fit">
+              <thead><tr><th>Day</th><th>Real</th><th>Simulated</th><th>Gap</th></tr></thead>
+              <tbody>
+                {header.fit.rows.map((r) => <tr key={r.date}><td>{r.date.slice(5)}</td><td>${r.real.toFixed(2)}</td><td>${r.sim.toFixed(2)}</td><td>{r.gap_pct > 0 ? "+" : ""}{r.gap_pct}%</td></tr>)}
+              </tbody>
+            </table>
+          )}
+          <p className="band-note">
+            {header.fit && <>Average gap of this run: <b>{header.fit.mean_abs_gap_pct}%</b>. </>}
+            {header.seed_range && <>Over {header.seed_range.seeds.length} runs with different random seeds: <b>{header.seed_range.mean_gap}%</b> on average (from {Math.min(...header.seed_range.gaps).toFixed(1)}% to {Math.max(...header.seed_range.gaps).toFixed(1)}%). This run is a typical one, not the best one.</>}
+          </p>
+        </section>
+        <section>
+          <h3>Fact check</h3>
+          <p className="hint">Things we know really happened. Does the simulated crowd do them too?</p>
+          {header.checks ? (
+            <table className="checks">
+              <thead><tr><th>What happened</th><th>Real</th><th>Sim</th><th></th></tr></thead>
+              <tbody>
+                {header.checks.map((c) => <tr key={c.check}><td>{c.check}</td><td>{c.real}</td><td>{c.sim}</td><td className={c.ok ? "ok" : "no"}>{c.ok ? "✓ yes" : "✗ no"}</td></tr>)}
+              </tbody>
+            </table>
+          ) : <p className="hint">Not available for this run.</p>}
         </section>
       </div>
       <details className="table">
