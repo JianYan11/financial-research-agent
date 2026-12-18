@@ -19,14 +19,14 @@ export default function Timeline({ run, t, onSeek, total }: Props) {
     g.clearRect(0, 0, w, h);
     const X = (i: number) => L + ((w - L - R) * i) / (n - 1);
     const Y = (p: number) => T + (h - T - B) * (1 - (p - 90) / 170);
-    g.font = "12px Nunito, sans-serif";
+    g.font = '12px Nunito, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
     g.fillStyle = COLORS.dim; g.strokeStyle = COLORS.grid; g.lineWidth = 1; g.textAlign = "right";
     for (const p of [100, 175, 250]) { g.beginPath(); g.moveTo(L, Y(p)); g.lineTo(w - R, Y(p)); g.stroke(); g.fillText(`$${p}`, L - 6, Y(p) + 4); }
     g.textAlign = "center";
     const days = header.days;
     for (const d of ["2026-10-06", "2026-11-02", "2026-12-01"]) {
       const i = days.indexOf(d);
-      if (i >= 0) g.fillText(new Date(d + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), X(i * header.ticks_per_day), h - 6);
+      if (i >= 0) g.fillText(new Date(d + "T12:00").toLocaleDateString("zh-CN", { month: "short", day: "numeric" }), X(i * header.ticks_per_day), h - 6);
     }
     // full run faint, played part dark (clipped, so a live run above $260 stays inside)
     g.save(); g.beginPath(); g.rect(L, T, w - L - R, h - T - B); g.clip();
@@ -64,5 +64,5 @@ export default function Timeline({ run, t, onSeek, total }: Props) {
     } else onSeek(Math.min(ticks.length - 1, toTick(x)));
   };
 
-  return <canvas ref={ref} className="timeline" onClick={click} aria-label="Price timeline. Click a numbered news dot to jump to that news." />;
+  return <canvas ref={ref} className="timeline" onClick={click} aria-label="股价时间线。点击带编号的新闻圆点可跳到该新闻。" />;
 }

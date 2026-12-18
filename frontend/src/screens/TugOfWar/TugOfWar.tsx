@@ -7,6 +7,8 @@ interface Props { run: Run; t: number }
 
 const MAX_BUBBLES = 14;
 const PRICE_MIN = 90, PRICE_MAX = 260;
+// Latin fonts first, then Chinese system fonts for the Chinese text
+const FONT = ["Nunito", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "sans-serif"];
 
 interface Sprite { root: Container; body: Graphics; bubble: Container; bubbleBg: Graphics; bubbleText: Text; bang: Text }
 
@@ -56,7 +58,7 @@ export default function TugOfWar({ run, t }: Props) {
       const flag = new Graphics();
       const priceText = new Text({ text: "", style: { fontFamily: "Fredoka", fontSize: 16, fontWeight: "700", fill: COLORS.ink } });
       priceText.anchor.set(0.5, 1);
-      const watchLabel = new Text({ text: "Watching (not trading)", style: { fontFamily: "Nunito", fontSize: 13, fontWeight: "700", fill: COLORS.dim } });
+      const watchLabel = new Text({ text: "观望（不交易）", style: { fontFamily: FONT, fontSize: 13, fontWeight: "700", fill: COLORS.dim } });
       watchLabel.anchor.set(0.5, 0);
       const people = new Container();
       people.sortableChildren = true;
@@ -75,7 +77,7 @@ export default function TugOfWar({ run, t }: Props) {
         people.addChild(root);
         const bubble = new Container();
         const bubbleBg = new Graphics();
-        const bubbleText = new Text({ text: "", style: { fontFamily: "Nunito", fontSize: 12, fontWeight: "800", fill: COLORS.ink } });
+        const bubbleText = new Text({ text: "", style: { fontFamily: FONT, fontSize: 12, fontWeight: "800", fill: COLORS.ink } });
         bubbleText.anchor.set(0.5, 0.5);
         bubble.addChild(bubbleBg, bubbleText);
         bubbles.addChild(bubble);
@@ -239,24 +241,24 @@ export default function TugOfWar({ run, t }: Props) {
   return (
     <div className="tug">
       <div className="score">
-        <div className="side sell">SELLERS {pct(cur.stats.sellers, total)}<small>of people · {Math.round(cur.stats.sell_money * 100)}% of the money</small></div>
-        <div className="mid">${cur.price.toFixed(2)}<small>{change(cur.price, run.header.start_price)} since Oct 6</small></div>
-        <div className="side buy">{pct(cur.stats.buyers, total)} BUYERS<small>of people · {Math.round(cur.stats.buy_money * 100)}% of the money</small></div>
+        <div className="side sell">卖方 {pct(cur.stats.sellers, total)}<small>按人数 · 资金占 {Math.round(cur.stats.sell_money * 100)}%</small></div>
+        <div className="mid">${cur.price.toFixed(2)}<small>自 10 月 6 日 {change(cur.price, run.header.start_price)}</small></div>
+        <div className="side buy">{pct(cur.stats.buyers, total)} 买方<small>按人数 · 资金占 {Math.round(cur.stats.buy_money * 100)}%</small></div>
       </div>
-      <div className="scene" ref={host} aria-label="Tug of war between buyers and sellers. Click a person to see who they are." />
-      {worry && <div className="worry">☁ Also pulling down: {worry.why}</div>}
+      <div className="scene" ref={host} aria-label="买方和卖方的拔河比赛。点击一个人可查看他是谁。" />
+      {worry && <div className="worry">☁ 同时在拉低股价：{worry.why}</div>}
       {sel && (
         <div className="who">
-          <button className="close" onClick={() => setSelected(null)} aria-label="Close">×</button>
+          <button className="close" onClick={() => setSelected(null)} aria-label="关闭">×</button>
           <b>{typeName(sel.meta.type)}</b>
-          <span>Mood: {moodWord(sel.st[0])} ({sel.st[0] > 0 ? "+" : ""}{sel.st[0]})</span>
-          <span>Team: {sel.st[1] > 0 ? "buyers" : sel.st[1] < 0 ? "sellers" : "watching"}</span>
-          <span>Heard the latest news: {sel.st[2] ? "yes" : "not yet"}</span>
-          <span>Influence: {sel.meta.influence > 5 ? "big (many followers)" : "normal"}</span>
-          {cartoonsRef.current[selected!]?.say && <span>Last said: "{cartoonsRef.current[selected!].say}"</span>}
+          <span>情绪：{moodWord(sel.st[0])} ({sel.st[0] > 0 ? "+" : ""}{sel.st[0]})</span>
+          <span>阵营：{sel.st[1] > 0 ? "买方" : sel.st[1] < 0 ? "卖方" : "观望"}</span>
+          <span>听到最新消息：{sel.st[2] ? "是" : "还没有"}</span>
+          <span>影响力：{sel.meta.influence > 5 ? "大（粉丝很多）" : "普通"}</span>
+          {cartoonsRef.current[selected!]?.say && <span>最近说过：“{cartoonsRef.current[selected!].say}”</span>}
         </div>
       )}
-      <p className="note">Each cartoon stands for about {perCartoon} of the {total.toLocaleString()} simulated traders. Click a person to see who they are.</p>
+      <p className="note">每个卡通人物代表 {total.toLocaleString("zh-CN")} 名模拟交易者中的约 {perCartoon} 人。点击一个人可查看他是谁。</p>
     </div>
   );
 }
@@ -288,4 +290,4 @@ function moveTo(c: Cartoon, tx: number, ty: number, speed: number) {
 
 const pct = (n: number, total: number) => `${Math.round((100 * n) / total)}%`;
 const change = (p: number, p0: number) => `${p >= p0 ? "+" : ""}${((p / p0 - 1) * 100).toFixed(1)}%`;
-const moodWord = (m: number) => (m > 55 ? "very happy" : m > 15 ? "hopeful" : m < -55 ? "panic" : m < -15 ? "worried" : "calm");
+const moodWord = (m: number) => (m > 55 ? "非常开心" : m > 15 ? "乐观" : m < -55 ? "恐慌" : m < -15 ? "担忧" : "平静");
