@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 import { COLORS, eventIndexAt, type Run } from "../lib/run";
 
-interface Props { run: Run; t: number; onSeek: (t: number) => void }
+interface Props { run: Run; t: number; onSeek: (t: number) => void; total?: number }
 
 /** Price line with numbered news dots. Click a dot to jump to that news, or anywhere to seek. */
-export default function Timeline({ run, t, onSeek }: Props) {
+export default function Timeline({ run, t, onSeek, total }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const { ticks, header } = run;
-  const n = ticks.length;
+  const n = Math.max(2, total ?? ticks.length); // in live mode the run is still growing
   const L = 44, R = 14, T = 12, B = 24;
 
   useEffect(() => {
@@ -28,12 +28,14 @@ export default function Timeline({ run, t, onSeek }: Props) {
       const i = days.indexOf(d);
       if (i >= 0) g.fillText(new Date(d + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), X(i * header.ticks_per_day), h - 6);
     }
-    // full run faint, played part dark
+    // full run faint, played part dark (clipped, so a live run above $260 stays inside)
+    g.save(); g.beginPath(); g.rect(L, T, w - L - R, h - T - B); g.clip();
     g.strokeStyle = "#c6d3bf"; g.lineWidth = 2; g.beginPath();
     ticks.forEach((m, i) => (i ? g.lineTo(X(i), Y(m.price)) : g.moveTo(X(i), Y(m.price)))); g.stroke();
     g.strokeStyle = COLORS.series[0]; g.lineWidth = 3; g.beginPath();
     for (let i = 0; i <= Math.floor(t); i++) (i ? g.lineTo(X(i), Y(ticks[i].price)) : g.moveTo(X(i), Y(ticks[i].price)));
     g.stroke();
+    g.restore();
     // real prices
     for (const rp of header.real_prices) {
       g.fillStyle = COLORS.series[1]; g.beginPath(); g.arc(X(rp.tick), Y(rp.price), 3.5, 0, 7); g.fill();
@@ -41,14 +43,15 @@ export default function Timeline({ run, t, onSeek }: Props) {
     // news dots
     const cur = eventIndexAt(header.events, t);
     header.events.forEach((e, i) => {
+      if (e.tick > n - 1) return;
       const x = X(e.tick), y = T + 8;
-      g.fillStyle = i === cur ? "#e0313b" : i < cur ? COLORS.ink : "#f3fbef";
+      g.fillStyle = e.status === "what if" ? "#ffcf33" : i === cur ? "#e0313b" : i < cur ? COLORS.ink : "#f3fbef";
       g.strokeStyle = COLORS.ink; g.lineWidth = 2;
       g.beginPath(); g.arc(x, y, i === cur ? 9 : 7.5, 0, 7); g.fill(); g.stroke();
-      g.fillStyle = i <= cur ? "#fff" : COLORS.ink; g.font = "800 10px Nunito, sans-serif"; g.fillText(String(i + 1), x, y + 3.5);
+      g.fillStyle = i <= cur && e.status !== "what if" ? "#fff" : COLORS.ink; g.font = "800 10px Nunito, sans-serif"; g.fillText(String(i + 1), x, y + 3.5);
     });
     g.strokeStyle = COLORS.ink; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(t), T + 18); g.lineTo(X(t), h - B); g.stroke();
-  }, [t, run]);
+  }, [t, run, run.ticks.length, n]);
 
   const click = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const c = ref.current!;
@@ -58,7 +61,7 @@ export default function Timeline({ run, t, onSeek }: Props) {
       let best = 0;
       header.events.forEach((ev, i) => { if (Math.abs(ev.tick - toTick(x)) < Math.abs(header.events[best].tick - toTick(x))) best = i; });
       onSeek(header.events[best].tick);
-    } else onSeek(toTick(x));
+    } else onSeek(Math.min(ticks.length - 1, toTick(x)));
   };
 
   return <canvas ref={ref} className="timeline" onClick={click} aria-label="Price timeline. Click a numbered news dot to jump to that news." />;

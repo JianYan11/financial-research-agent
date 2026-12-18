@@ -1,0 +1,29 @@
+{
+  "about": "Ready-made 'what if' runs for the website. Each one changes the real news timeline, then runs the same trader model. 'remove' drops news items by id. 'change' replaces the numbers [mood, value] of some trader types for one news item. 'add' puts in a made-up news item.",
+  "runs": [
+    {
+      "id": "never_returns",
+      "title": "Huang never comes back",
+      "about": "The Nov 23 news (Huang returns as CEO) is taken out. Everything else is the same.",
+      "remove": ["returns"]
+    },
+    {
+      "id": "no_sec",
+      "title": "No report about the SEC",
+      "about": "The Nov 20 report about a regulator looking at the accounting never comes out.",
+      "remove": ["sec_report"]
+    },
+    {
+      "id": "retail_panics",
+      "title": "Small investors panic instead of buying the dip",
+      "about": "When Huang resigns (Nov 12), small investors feel like the funds: they sell instead of buying.",
+      "change": {"resigns": {"retail_us": [-0.6, -0.07], "retail_foreign": [-0.6, -0.07]}}
+    },
+    {
+      "id": "no_scandal",
+      "title": "No scandal at all",
+      "about": "Only the background moves stay (AI sector worries, earnings). This shows how much of the fall came from the scandal in the model.",
+      "remove": ["nyt_report", "spy_claims", "affair_admitted", "lawsuit", "resigns", "sec_report", "returns", "more_affairs"]
+    }
+  ]
+}
