@@ -1,0 +1,83 @@
+{
+ "signals": {
+  "retail_us": [
+   0.7,
+   0.05
+  ],
+  "retail_foreign": [
+   0.5,
+   0.03
+  ],
+  "options": [
+   0.4,
+   0.02
+  ],
+  "short": [
+   -0.5,
+   -0.04
+  ],
+  "hedge_fund": [
+   -0.1,
+   -0.02
+  ],
+  "active_fund": [
+   0.1,
+   0.02
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "crypto_24h": [
+   0.6,
+   0.04
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "Record high, buying!",
+   "Going to the moon"
+  ],
+  "retail_foreign": [
+   "Heard it's up, buy?",
+   "Americans are buying"
+  ],
+  "options": [
+   "Calls are printing",
+   "Big move coming"
+  ],
+  "short": [
+   "Too high now",
+   "Bridgewater already sold"
+  ],
+  "hedge_fund": [
+   "Trim some risk",
+   "Price is stretched"
+  ],
+  "active_fund": [
+   "Strong leader, hold",
+   "Long-term still good"
+  ],
+  "index_fund": [
+   "Holding, no change"
+  ],
+  "market_maker": [
+   "Quoting both sides"
+  ],
+  "crypto_24h": [
+   "Record! Up early",
+   "Weekend pump starting"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1129,
+  "output_tokens": 416
+ },
+ "event": "peak",
+ "model": "claude-haiku-5-5",
+ "prompt": "Earlier news, oldest first:\n- (none)\n\nNEW NEWS (confirmed): Nvidia stock hits a record high. Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n\nTrader types:\n- retail_us: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\n- retail_foreign: Small investors outside the US. Hear news late, follow US retail.\n- options: Fast options traders. Bet on big moves both ways, like drama.\n- short: Short sellers. Earn money when the price falls, look for bad news.\n- hedge_fund: Hedge funds. Fast, careful about risk, cut positions when things are unclear.\n- active_fund: Active mutual funds. Slow, care about long-term value and leadership.\n- index_fund: Index funds. Must hold the stock; news does not change what they do.\n- market_maker: Market makers. Provide prices to both sides; no opinion on news.\n- crypto_24h: Traders on 24-hour crypto stock platforms. React first, at night and weekends.\n\nGive one entry for every trader type."
+}

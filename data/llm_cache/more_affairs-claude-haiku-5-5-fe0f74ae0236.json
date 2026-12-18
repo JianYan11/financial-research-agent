@@ -1,0 +1,83 @@
+{
+ "signals": {
+  "retail_us": [
+   -0.5,
+   -0.04
+  ],
+  "retail_foreign": [
+   -0.4,
+   -0.03
+  ],
+  "options": [
+   -0.3,
+   0.02
+  ],
+  "short": [
+   0.7,
+   -0.08
+  ],
+  "hedge_fund": [
+   -0.6,
+   -0.07
+  ],
+  "active_fund": [
+   -0.4,
+   -0.06
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "crypto_24h": [
+   -0.5,
+   -0.03
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "Buying the dip again",
+   "Hold on, it's a dip"
+  ],
+  "retail_foreign": [
+   "Heard it's bad news",
+   "Should I sell?"
+  ],
+  "options": [
+   "Big move coming",
+   "Buying puts now"
+  ],
+  "short": [
+   "Scandal keeps going",
+   "Stock still falling"
+  ],
+  "hedge_fund": [
+   "Too unclear, cutting",
+   "Risk is too high"
+  ],
+  "active_fund": [
+   "Leadership doubts grow",
+   "Waiting on facts"
+  ],
+  "index_fund": [
+   "Holding, no choice"
+  ],
+  "market_maker": [
+   "Quoting both sides"
+  ],
+  "crypto_24h": [
+   "Weekend selloff starting",
+   "Dumping before Monday"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1679,
+  "output_tokens": 515
+ },
+ "event": "more_affairs",
+ "model": "claude-haiku-5-5",
+ "prompt": "Earlier news, oldest first:\n- Nvidia stock hits a record high: Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n- First report about the CEO: The New York Times reports Jensen Huang had a close relationship with a woman linked to a company suspected of sending Nvidia chips to China.\n- Spy claims in the news: Reports say a secret US memo called her a Chinese spy. This is not proven. China says the claims are groundless.\n- Huang admits an affair: On a Sunday, Huang apologizes to staff. The board starts an investigation. The stock market is closed, but crypto traders can trade NVDA all day. One trader opens a 10x short worth about [a price] million.\n- Lawsuit, stock opens down 8%: Investors file a lawsuit. The stock closes at [a price], down [a %], on a day the wider market rose. Nvidia loses [a price] billion of value in one day.\n- Huang resigns as CEO: The board accepts his resignation. Colette Kress becomes interim CEO. Small investors rush in to buy the drop: about 5 buy orders for every sell order at Fidelity.\n- Report of an SEC look at accounting: Reuters reports, citing unnamed sources, that the US market regulator is looking at Nvidia's accounting. The stock falls [a %] in one day. Worst week since October 2008.\n- Huang comes back as CEO: After President Trump posts that Huang should return, the board brings him back. The stock jumps [a %] to [a price]. Short sellers rush to buy back (a short squeeze).\n\nNEW NEWS (reported): More affair reports. Reports, from unnamed sources, say Huang admitted more affairs in his testimony to Congress. Cathie Wood's ARK sells about [a price] million of Nvidia. The stock falls to [a price], about half of its October peak.\n\nTrader types:\n- retail_us: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\n- retail_foreign: Small investors outside the US. Hear news late, follow US retail.\n- options: Fast options traders. Bet on big moves both ways, like drama.\n- short: Short sellers. Earn money when the price falls, look for bad news.\n- hedge_fund: Hedge funds. Fast, careful about risk, cut positions when things are unclear.\n- active_fund: Active mutual funds. Slow, care about long-term value and leadership.\n- index_fund: Index funds. Must hold the stock; news does not change what they do.\n- market_maker: Market makers. Provide prices to both sides; no opinion on news.\n- crypto_24h: Traders on 24-hour crypto stock platforms. React first, at night and weekends.\n\nGive one entry for every trader type."
+}
