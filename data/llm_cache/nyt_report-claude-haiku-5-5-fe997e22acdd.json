@@ -1,0 +1,83 @@
+{
+ "signals": {
+  "retail_us": [
+   -0.3,
+   -0.04
+  ],
+  "retail_foreign": [
+   -0.25,
+   -0.03
+  ],
+  "options": [
+   -0.2,
+   -0.02
+  ],
+  "short": [
+   0.6,
+   -0.08
+  ],
+  "hedge_fund": [
+   -0.5,
+   -0.07
+  ],
+  "active_fund": [
+   -0.35,
+   -0.05
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "crypto_24h": [
+   -0.4,
+   -0.03
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "Is this serious?",
+   "Hold on, buy the dip?"
+  ],
+  "retail_foreign": [
+   "Heard something bad about CEO",
+   "Wait and see"
+  ],
+  "options": [
+   "Big move incoming",
+   "Puts look cheap"
+  ],
+  "short": [
+   "Scandal means downside",
+   "Time to press"
+  ],
+  "hedge_fund": [
+   "Cut risk now",
+   "Unclear, reduce exposure"
+  ],
+  "active_fund": [
+   "Leadership question matters",
+   "Need more facts"
+  ],
+  "index_fund": [
+   "Must hold shares"
+  ],
+  "market_maker": [
+   "Quoting both sides"
+  ],
+  "crypto_24h": [
+   "Dump it fast",
+   "Ugly headline tonight"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1177,
+  "output_tokens": 432
+ },
+ "event": "nyt_report",
+ "model": "claude-haiku-5-5",
+ "prompt": "Earlier news, oldest first:\n- Nvidia stock hits a record high: Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n\nNEW NEWS (reported): First report about the CEO. The New York Times reports Jensen Huang had a close relationship with a woman linked to a company suspected of sending Nvidia chips to China.\n\nTrader types:\n- retail_us: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\n- retail_foreign: Small investors outside the US. Hear news late, follow US retail.\n- options: Fast options traders. Bet on big moves both ways, like drama.\n- short: Short sellers. Earn money when the price falls, look for bad news.\n- hedge_fund: Hedge funds. Fast, careful about risk, cut positions when things are unclear.\n- active_fund: Active mutual funds. Slow, care about long-term value and leadership.\n- index_fund: Index funds. Must hold the stock; news does not change what they do.\n- market_maker: Market makers. Provide prices to both sides; no opinion on news.\n- crypto_24h: Traders on 24-hour crypto stock platforms. React first, at night and weekends.\n\nGive one entry for every trader type."
+}

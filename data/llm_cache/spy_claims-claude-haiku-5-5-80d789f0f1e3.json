@@ -1,0 +1,84 @@
+{
+ "signals": {
+  "retail_us": [
+   -0.4,
+   -0.04
+  ],
+  "retail_foreign": [
+   -0.45,
+   -0.03
+  ],
+  "options": [
+   -0.2,
+   -0.02
+  ],
+  "short": [
+   0.6,
+   0.06
+  ],
+  "hedge_fund": [
+   -0.5,
+   -0.07
+  ],
+  "active_fund": [
+   -0.3,
+   -0.04
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "crypto_24h": [
+   -0.35,
+   -0.02
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "Is this real?",
+   "Spy stuff? Hmm.",
+   "Still holding."
+  ],
+  "retail_foreign": [
+   "Heard about a spy.",
+   "Should I sell?"
+  ],
+  "options": [
+   "Big move coming.",
+   "Buying puts now."
+  ],
+  "short": [
+   "Told you so.",
+   "Spy news, nice."
+  ],
+  "hedge_fund": [
+   "Too unclear, cutting.",
+   "Reduce exposure now."
+  ],
+  "active_fund": [
+   "Need more facts.",
+   "Watching leadership risk."
+  ],
+  "index_fund": [
+   "Holding, no choice."
+  ],
+  "market_maker": [
+   "Quoting both sides."
+  ],
+  "crypto_24h": [
+   "Spy headline, dumping.",
+   "Ouch, news hit."
+  ]
+ },
+ "usage": {
+  "input_tokens": 1225,
+  "output_tokens": 442
+ },
+ "event": "spy_claims",
+ "model": "claude-haiku-5-5",
+ "prompt": "Earlier news, oldest first:\n- Nvidia stock hits a record high: Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n- First report about the CEO: The New York Times reports Jensen Huang had a close relationship with a woman linked to a company suspected of sending Nvidia chips to China.\n\nNEW NEWS (alleged): Spy claims in the news. Reports say a secret US memo called her a Chinese spy. This is not proven. China says the claims are groundless.\n\nTrader types:\n- retail_us: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\n- retail_foreign: Small investors outside the US. Hear news late, follow US retail.\n- options: Fast options traders. Bet on big moves both ways, like drama.\n- short: Short sellers. Earn money when the price falls, look for bad news.\n- hedge_fund: Hedge funds. Fast, careful about risk, cut positions when things are unclear.\n- active_fund: Active mutual funds. Slow, care about long-term value and leadership.\n- index_fund: Index funds. Must hold the stock; news does not change what they do.\n- market_maker: Market makers. Provide prices to both sides; no opinion on news.\n- crypto_24h: Traders on 24-hour crypto stock platforms. React first, at night and weekends.\n\nGive one entry for every trader type."
+}
