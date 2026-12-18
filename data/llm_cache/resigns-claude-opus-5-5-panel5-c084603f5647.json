@@ -1,0 +1,357 @@
+{
+ "signals": {
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "retail_us": [
+   -0.21,
+   -0.136
+  ],
+  "retail_foreign": [
+   -0.32,
+   -0.142
+  ],
+  "options": [
+   -0.52,
+   -0.154
+  ],
+  "short": [
+   -0.57,
+   -0.156
+  ],
+  "hedge_fund": [
+   -0.58,
+   -0.152
+  ],
+  "active_fund": [
+   -0.53,
+   -0.148
+  ],
+  "crypto_24h": [
+   -0.56,
+   -0.156
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "Ouch, maybe buy more?",
+   "Too risky, wait.",
+   "Ouch, Jensen's gone."
+  ],
+  "retail_foreign": [
+   "Huang gone? Scary.",
+   "CEO gone? Ouch.",
+   "Too risky, I wait."
+  ],
+  "options": [
+   "CEO gone. Big hit.",
+   "CEO gone, buy puts!",
+   "Huang's gone. Ouch."
+  ],
+  "short": [
+   "CEO gone. Stay short.",
+   "CEO gone, short more!",
+   "CEO gone. Careful short."
+  ],
+  "hedge_fund": [
+   "CEO gone. Cutting more.",
+   "Cut it now.",
+   "Too messy, staying out"
+  ],
+  "active_fund": [
+   "Losing our visionary. Trim.",
+   "Leadership gap hurts.",
+   "Founder gone, stay away"
+  ],
+  "crypto_24h": [
+   "CEO gone? I'm scared.",
+   "Founder gone. Wait.",
+   "Founder gone. Cutting some."
+  ]
+ },
+ "spread": {
+  "retail_us": [
+   0.307,
+   0.0102
+  ],
+  "retail_foreign": [
+   0.317,
+   0.0117
+  ],
+  "options": [
+   0.051,
+   0.0136
+  ],
+  "short": [
+   0.04,
+   0.012
+  ],
+  "hedge_fund": [
+   0.081,
+   0.004
+  ],
+  "active_fund": [
+   0.04,
+   0.004
+  ],
+  "crypto_24h": [
+   0.058,
+   0.012
+  ]
+ },
+ "event": "resigns",
+ "model": "claude-opus-5-5",
+ "agents": 5,
+ "usage": [
+  41919,
+  1297
+ ],
+ "personas": {
+  "retail_us": [
+   "Person 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; cautious, hates losses; watches the price more than the news; owns none right now.",
+   "Person 3: holds for a few months; calm, middle of the road; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; bold, likes big bets; reads headlines on social media; owns none right now.",
+   "Person 5: holds for years; calm, middle of the road; reads headlines on social media; owns a lot of the stock."
+  ],
+  "retail_foreign": [
+   "Person 1: holds for a few months; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 2: trades within days; calm, middle of the road; reads headlines on social media; owns a little of the stock.",
+   "Person 3: holds for years; cautious, hates losses; reads full news reports; owns none right now.",
+   "Person 4: holds for a few months; calm, middle of the road; reads full news reports; owns a lot of the stock.",
+   "Person 5: trades within days; bold, likes big bets; listens to friends and online forums; owns a little of the stock."
+  ],
+  "options": [
+   "Person 1: holds for a few months; calm, middle of the road; reads full news reports; owns a little of the stock.",
+   "Person 2: trades within days; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 4: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 5: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ],
+  "short": [
+   "Person 1: holds for years; calm, middle of the road; reads full news reports; has a big short position.",
+   "Person 2: holds for a few months; bold, likes big bets; listens to friends and online forums; has a small short position.",
+   "Person 3: trades within days; cautious, hates losses; watches the price more than the news; has no position yet.",
+   "Person 4: holds for years; bold, likes big bets; watches the price more than the news; has a big short position.",
+   "Person 5: holds for a few months; cautious, hates losses; reads headlines on social media; has no position yet."
+  ],
+  "hedge_fund": [
+   "Person 1: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 2: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 3: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 4: holds for years; bold, likes big bets; reads headlines on social media; owns a little of the stock.",
+   "Person 5: holds for a few months; cautious, hates losses; reads full news reports; owns none right now."
+  ],
+  "active_fund": [
+   "Person 1: trades within days; cautious, hates losses; reads full news reports; owns a lot of the stock.",
+   "Person 2: holds for years; bold, likes big bets; reads full news reports; owns a little of the stock.",
+   "Person 3: holds for a few months; cautious, hates losses; listens to friends and online forums; owns none right now.",
+   "Person 4: trades within days; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 5: holds for years; cautious, hates losses; watches the price more than the news; owns a little of the stock."
+  ],
+  "crypto_24h": [
+   "Person 1: trades within days; cautious, hates losses; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for a few months; cautious, hates losses; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; calm, middle of the road; watches the price more than the news; owns a little of the stock.",
+   "Person 5: holds for years; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ]
+ },
+ "answers": {
+  "retail_us": [
+   {
+    "mood": -0.3,
+    "value": -0.14,
+    "quote": "Ouch, maybe buy more?"
+   },
+   {
+    "mood": -0.4,
+    "value": -0.15,
+    "quote": "Too risky, wait."
+   },
+   {
+    "mood": -0.4,
+    "value": -0.14,
+    "quote": "Ouch, Jensen's gone."
+   },
+   {
+    "mood": 0.4,
+    "value": -0.12,
+    "quote": "Buying this dip hard!"
+   },
+   {
+    "mood": -0.35,
+    "value": -0.13,
+    "quote": "Losing Jensen hurts. Holding."
+   }
+  ],
+  "retail_foreign": [
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "Huang gone? Scary."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.14,
+    "quote": "CEO gone? Ouch."
+   },
+   {
+    "mood": -0.4,
+    "value": -0.15,
+    "quote": "Too risky, I wait."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.15,
+    "quote": "Losing Jensen hurts."
+   },
+   {
+    "mood": 0.3,
+    "value": -0.12,
+    "quote": "Buy the dip, bro!"
+   }
+  ],
+  "options": [
+   {
+    "mood": -0.45,
+    "value": -0.14,
+    "quote": "CEO gone. Big hit."
+   },
+   {
+    "mood": -0.55,
+    "value": -0.18,
+    "quote": "CEO gone, buy puts!"
+   },
+   {
+    "mood": -0.5,
+    "value": -0.15,
+    "quote": "Huang's gone. Ouch."
+   },
+   {
+    "mood": -0.5,
+    "value": -0.15,
+    "quote": "CEO gone, sell calls"
+   },
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "Huang's out? Hedging now."
+   }
+  ],
+  "short": [
+   {
+    "mood": -0.5,
+    "value": -0.15,
+    "quote": "CEO gone. Stay short."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "CEO gone, short more!"
+   },
+   {
+    "mood": -0.55,
+    "value": -0.15,
+    "quote": "CEO gone. Careful short."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.18,
+    "quote": "Founder's gone. Stay short."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "CEO gone. Stay careful."
+   }
+  ],
+  "hedge_fund": [
+   {
+    "mood": -0.55,
+    "value": -0.15,
+    "quote": "CEO gone. Cutting more."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "CEO gone. Cutting more."
+   },
+   {
+    "mood": -0.7,
+    "value": -0.16,
+    "quote": "Cut it now."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "CEO gone. Cutting more."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.15,
+    "quote": "Too messy, staying out"
+   }
+  ],
+  "active_fund": [
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "Losing our visionary. Trim."
+   },
+   {
+    "mood": -0.5,
+    "value": -0.14,
+    "quote": "Leadership gap hurts."
+   },
+   {
+    "mood": -0.5,
+    "value": -0.15,
+    "quote": "Founder gone, stay away"
+   },
+   {
+    "mood": -0.55,
+    "value": -0.15,
+    "quote": "Losing Jensen hurts value."
+   },
+   {
+    "mood": -0.5,
+    "value": -0.15,
+    "quote": "Losing Jensen hurts."
+   }
+  ],
+  "crypto_24h": [
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "CEO gone? I'm scared."
+   },
+   {
+    "mood": -0.55,
+    "value": -0.18,
+    "quote": "Founder gone. Wait."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "Founder gone. Cutting some."
+   },
+   {
+    "mood": -0.45,
+    "value": -0.15,
+    "quote": "CEO gone. Trimming some."
+   },
+   {
+    "mood": -0.6,
+    "value": -0.15,
+    "quote": "Jensen gone? Ouch."
+   }
+  ]
+ },
+ "prompt_example": "Earlier news, oldest first:\n- Nvidia stock hits a record high: Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n- First report about the CEO: The New York Times reports Jensen Huang had a close relationship with a woman linked to a company suspected of sending Nvidia chips to China.\n- Spy claims in the news: Reports say a secret US memo called her a Chinese spy. This is not proven. China says the claims are groundless.\n- Huang admits an affair: On a Sunday, Huang apologizes to staff. The board starts an investigation. The stock market is closed, but crypto traders can trade NVDA all day. One trader opens a 10x short worth about [a price] million.\n- Lawsuit, stock opens down 8%: Investors file a lawsuit. The stock closes at [a price], down [a %], on a day the wider market rose. Nvidia loses [a price] billion of value in one day.\n\nNEW NEWS (confirmed): Huang resigns as CEO. The board accepts his resignation. Colette Kress becomes interim CEO. Small investors rush in to buy the drop: about 5 buy orders for every sell order at Fidelity.\n\nWho you are: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\nPerson 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock."
+}

@@ -1,0 +1,357 @@
+{
+ "signals": {
+  "market_maker": [
+   0.0,
+   0.0
+  ],
+  "index_fund": [
+   0.0,
+   0.0
+  ],
+  "retail_us": [
+   0.17,
+   0.012
+  ],
+  "retail_foreign": [
+   0.16,
+   0.01
+  ],
+  "options": [
+   0.14,
+   0.01
+  ],
+  "short": [
+   0.13,
+   0.002
+  ],
+  "hedge_fund": [
+   0.11,
+   0.008
+  ],
+  "active_fund": [
+   0.1,
+   0.008
+  ],
+  "crypto_24h": [
+   0.13,
+   0.01
+  ]
+ },
+ "quotes": {
+  "retail_us": [
+   "New high, nice!",
+   "Too pricey for me",
+   "Nice, still holding."
+  ],
+  "retail_foreign": [
+   "Nice, but careful now",
+   "Nice, still holding.",
+   "Too pricey now"
+  ],
+  "options": [
+   "Nice, but stay calm",
+   "Ride the wave!",
+   "Nice, still holding."
+  ],
+  "short": [
+   "Record high, still patient.",
+   "Ouch, still rising.",
+   "Too hot to short."
+  ],
+  "hedge_fund": [
+   "Nice, still holding",
+   "Momentum's strong, add more?",
+   "Nice, but stay careful"
+  ],
+  "active_fund": [
+   "Nice, but stay careful",
+   "Steady, keep holding.",
+   "Too high to chase"
+  ],
+  "crypto_24h": [
+   "Nice, but careful",
+   "Missed it, still buying?",
+   "Nice, still holding."
+  ]
+ },
+ "spread": {
+  "retail_us": [
+   0.068,
+   0.004
+  ],
+  "retail_foreign": [
+   0.08,
+   0.0063
+  ],
+  "options": [
+   0.02,
+   0.0
+  ],
+  "short": [
+   0.024,
+   0.004
+  ],
+  "hedge_fund": [
+   0.037,
+   0.004
+  ],
+  "active_fund": [
+   0.032,
+   0.004
+  ],
+  "crypto_24h": [
+   0.024,
+   0.0
+  ]
+ },
+ "event": "peak",
+ "model": "claude-opus-5-5",
+ "agents": 5,
+ "usage": [
+  30614,
+  1140
+ ],
+ "personas": {
+  "retail_us": [
+   "Person 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; cautious, hates losses; watches the price more than the news; owns none right now.",
+   "Person 3: holds for a few months; calm, middle of the road; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; bold, likes big bets; reads headlines on social media; owns none right now.",
+   "Person 5: holds for years; calm, middle of the road; reads headlines on social media; owns a lot of the stock."
+  ],
+  "retail_foreign": [
+   "Person 1: holds for a few months; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 2: trades within days; calm, middle of the road; reads headlines on social media; owns a little of the stock.",
+   "Person 3: holds for years; cautious, hates losses; reads full news reports; owns none right now.",
+   "Person 4: holds for a few months; calm, middle of the road; reads full news reports; owns a lot of the stock.",
+   "Person 5: trades within days; bold, likes big bets; listens to friends and online forums; owns a little of the stock."
+  ],
+  "options": [
+   "Person 1: holds for a few months; calm, middle of the road; reads full news reports; owns a little of the stock.",
+   "Person 2: trades within days; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 4: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 5: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ],
+  "short": [
+   "Person 1: holds for years; calm, middle of the road; reads full news reports; has a big short position.",
+   "Person 2: holds for a few months; bold, likes big bets; listens to friends and online forums; has a small short position.",
+   "Person 3: trades within days; cautious, hates losses; watches the price more than the news; has no position yet.",
+   "Person 4: holds for years; bold, likes big bets; watches the price more than the news; has a big short position.",
+   "Person 5: holds for a few months; cautious, hates losses; reads headlines on social media; has no position yet."
+  ],
+  "hedge_fund": [
+   "Person 1: holds for years; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 2: holds for a few months; bold, likes big bets; watches the price more than the news; owns a little of the stock.",
+   "Person 3: trades within days; cautious, hates losses; reads headlines on social media; owns a lot of the stock.",
+   "Person 4: holds for years; bold, likes big bets; reads headlines on social media; owns a little of the stock.",
+   "Person 5: holds for a few months; cautious, hates losses; reads full news reports; owns none right now."
+  ],
+  "active_fund": [
+   "Person 1: trades within days; cautious, hates losses; reads full news reports; owns a lot of the stock.",
+   "Person 2: holds for years; bold, likes big bets; reads full news reports; owns a little of the stock.",
+   "Person 3: holds for a few months; cautious, hates losses; listens to friends and online forums; owns none right now.",
+   "Person 4: trades within days; calm, middle of the road; listens to friends and online forums; owns a lot of the stock.",
+   "Person 5: holds for years; cautious, hates losses; watches the price more than the news; owns a little of the stock."
+  ],
+  "crypto_24h": [
+   "Person 1: trades within days; cautious, hates losses; listens to friends and online forums; owns a little of the stock.",
+   "Person 2: holds for years; bold, likes big bets; listens to friends and online forums; owns none right now.",
+   "Person 3: holds for a few months; cautious, hates losses; watches the price more than the news; owns a lot of the stock.",
+   "Person 4: trades within days; calm, middle of the road; watches the price more than the news; owns a little of the stock.",
+   "Person 5: holds for years; cautious, hates losses; reads headlines on social media; owns a lot of the stock."
+  ]
+ },
+ "answers": {
+  "retail_us": [
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "New high, nice!"
+   },
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Too pricey for me"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, still holding."
+   },
+   {
+    "mood": 0.3,
+    "value": 0.02,
+    "quote": "Moon time, buying in!"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Holding strong, nice!"
+   }
+  ],
+  "retail_foreign": [
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, but careful now"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, still holding."
+   },
+   {
+    "mood": 0.05,
+    "value": 0.0,
+    "quote": "Too pricey now"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, still holding."
+   },
+   {
+    "mood": 0.3,
+    "value": 0.02,
+    "quote": "To the moon!"
+   }
+  ],
+  "options": [
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Nice, but stay calm"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Ride the wave!"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, still holding."
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Ride the highs!"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, but careful."
+   }
+  ],
+  "short": [
+   {
+    "mood": 0.1,
+    "value": 0.0,
+    "quote": "Record high, still patient."
+   },
+   {
+    "mood": 0.15,
+    "value": 0.0,
+    "quote": "Ouch, still rising."
+   },
+   {
+    "mood": 0.15,
+    "value": 0.0,
+    "quote": "Too hot to short."
+   },
+   {
+    "mood": 0.15,
+    "value": 0.0,
+    "quote": "Too high. Holding short."
+   },
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Too hot, wait."
+   }
+  ],
+  "hedge_fund": [
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Nice, still holding"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Momentum's strong, add more?"
+   },
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Nice, but stay careful"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Record high, still holding!"
+   },
+   {
+    "mood": 0.05,
+    "value": 0.0,
+    "quote": "Too high, I'll wait."
+   }
+  ],
+  "active_fund": [
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Nice, but stay careful"
+   },
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Steady, keep holding."
+   },
+   {
+    "mood": 0.05,
+    "value": 0.0,
+    "quote": "Too high to chase"
+   },
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Nice, holding steady."
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, but stay careful."
+   }
+  ],
+  "crypto_24h": [
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, but careful"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Missed it, still buying?"
+   },
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Nice, but careful"
+   },
+   {
+    "mood": 0.15,
+    "value": 0.01,
+    "quote": "Nice, still holding."
+   },
+   {
+    "mood": 0.1,
+    "value": 0.01,
+    "quote": "Nice, still holding."
+   }
+  ]
+ },
+ "prompt_example": "Earlier news, oldest first:\n- (none)\n\nNEW NEWS (confirmed): Nvidia stock hits a record high. Before any news, the stock is at its top, about [a price]. Most traders are happy. Some big funds had already cut Nvidia (Bridgewater cut its stake by over [a %]).\n\nWho you are: Small US investors using apps like Robinhood. Love the company, often 'buy the dip'.\nPerson 1: trades within days; calm, middle of the road; listens to friends and online forums; owns a little of the stock."
+}

@@ -248,6 +248,9 @@ def main() -> None:
                     help="let an LLM read the news (once, saved in data/llm_cache) "
                          "instead of the hand-typed numbers")
     ap.add_argument("--llm-model", default=None, help="Claude model for --llm")
+    ap.add_argument("--llm-agents", type=int, default=0,
+                    help="with --llm: ask a panel of this many agents per trader type about each "
+                         "news item, alone, and average them (0: one request per news item)")
     ap.add_argument("--offline", action="store_true",
                     help="with --llm: only use saved LLM answers, never call the API")
     args = ap.parse_args()
@@ -257,8 +260,8 @@ def main() -> None:
     if args.llm:
         from .news_reader import DEFAULT_MODEL, read_news  # needs: pip install -e "backend[llm]"
         model = args.llm_model or DEFAULT_MODEL
-        read_news(scenario.events, model=model, offline=args.offline)
-        source = f"llm:{model}"
+        read_news(scenario.events, model=model, offline=args.offline, agents=args.llm_agents)
+        source = f"llm:{model}" + (f":panel{args.llm_agents}" if args.llm_agents else "")
     msgs = run(cfg, scenario, signals_source=source)
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
