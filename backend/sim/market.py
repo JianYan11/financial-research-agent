@@ -22,11 +22,17 @@ class Market:
         self.rng = rng
         self.history = [price]
 
-    def clear(self, buy_volume: float, sell_volume: float, drift: float = 0.0) -> float:
-        """drift is the background move for this tick (news not about the scandal)."""
+    def clear(self, buy_volume: float, sell_volume: float, drift: float = 0.0,
+              impact_mult: float = 1.0) -> float:
+        """drift is the background move for this tick (news not about the scandal).
+
+        impact_mult > 1 is used for the opening auction after news that came out while the
+        market was closed: all the orders from the night arrive at once, so the price can
+        "gap" up or down at the open.
+        """
         net = (buy_volume - sell_volume) / self.depth
         # tanh keeps one tick from moving the price too much
-        ret = self.impact * math.tanh(net) + drift + self.vol * self.rng.standard_normal()
+        ret = self.impact * impact_mult * math.tanh(net) + drift + self.vol * self.rng.standard_normal()
         self.price *= math.exp(ret)
         self.history.append(self.price)
         return self.price

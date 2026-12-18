@@ -1,0 +1,38 @@
+[
+ {
+  "file": "runs/latest.json",
+  "title": "The real story (hand-typed news numbers)",
+  "about": "The main run.",
+  "kind": "main"
+ },
+ {
+  "file": "runs/llm.json",
+  "title": "The real story (news read by an LLM)",
+  "about": "Mood numbers written by an LLM, then calibrated.",
+  "kind": "llm"
+ },
+ {
+  "file": "runs/whatif-never_returns.json",
+  "title": "What if: Huang never comes back",
+  "about": "The Nov 23 news (Huang returns as CEO) is taken out. Everything else is the same.",
+  "kind": "whatif"
+ },
+ {
+  "file": "runs/whatif-no_sec.json",
+  "title": "What if: No report about the SEC",
+  "about": "The Nov 20 report about a regulator looking at the accounting never comes out.",
+  "kind": "whatif"
+ },
+ {
+  "file": "runs/whatif-retail_panics.json",
+  "title": "What if: Small investors panic instead of buying the dip",
+  "about": "When Huang resigns (Nov 12), small investors feel like the funds: they sell instead of buying.",
+  "kind": "whatif"
+ },
+ {
+  "file": "runs/whatif-no_scandal.json",
+  "title": "What if: No scandal at all",
+  "about": "Only the background moves stay (AI sector worries, earnings). This shows how much of the fall came from the scandal in the model.",
+  "kind": "whatif"
+ }
+]

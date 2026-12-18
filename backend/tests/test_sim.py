@@ -57,10 +57,9 @@ def _close(messages, day):
 
 
 def test_big_moves_go_the_right_way(messages):
-    # SEC report day: big fall. Huang returns: big jump (real: +31.5%, the model is
-    # still too small here, see docs/PLAN.md Phase 7).
-    assert _close(messages, "2026-11-20") < _close(messages, "2026-11-19")
-    assert _close(messages, "2026-11-23") > _close(messages, "2026-11-20") * 1.08
+    # SEC report day: big fall (real -14%). Huang returns: big jump (real +31.5%).
+    assert _close(messages, "2026-11-20") < _close(messages, "2026-11-19") * 0.94
+    assert _close(messages, "2026-11-23") > _close(messages, "2026-11-20") * 1.15
     # Over the whole incident the stock falls a lot
     assert _close(messages, "2026-12-15") < 0.75 * 239
 
@@ -73,7 +72,7 @@ def test_retail_buys_the_dip_on_resignation(messages):
 
 def test_price_stays_near_real_price():
     rep = fit_report(run(Config(seed=3)))
-    assert rep["mean_abs_gap_pct"] < 15
+    assert rep["mean_abs_gap_pct"] < 10
 
 
 def test_news_spreads_faster_with_friends_who_heard():

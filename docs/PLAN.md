@@ -248,19 +248,19 @@ Each phase ends with something we can see and test.
 | Other market news also moved the price | Add a small background market signal. |
 | API cost grows | Cache all LLM answers. Use Haiku. Replays cost nothing. |
 
-## 9. Status (December 17, 2026)
+## 9. Status (December 18, 2026)
 
 | Phase | Status |
 |---|---|
 | 0. Set up | Done: folders, `Makefile`, tests, GitHub Actions |
 | 1. Data | Done: 9 news events and real closing prices (some prices are derived from reported % moves, marked in the file) |
-| 2. Simple simulation | Done: 10,000 traders, 9 types, social network, price-impact market (a simpler choice than an order book; it can be swapped later). A run takes about 2 seconds |
-| 3. Stats screen | Done (first version) |
-| 4. Tug of war screen | Done (first version, PixiJS) |
-| 5. LLM news reader | Next |
-| 6. Live mode | Not started |
-| 7. Tune and check | Started: `python -m sim.tune` does a small grid search. Average gap to the real price is about 8% for the saved run, 4% to 12% across seeds |
-| 8. Polish and demo | Not started |
+| 2. Simple simulation | Done: 10,000 traders, 9 types, social network, price-impact market with an opening jump for night news |
+| 3. Stats screen | Done: price with the range over 30 seeds, mood, news spread, buy/sell, fit table, fact check |
+| 4. Tug of war screen | Done (PixiJS) |
+| 5. LLM news reader | Done: answers saved in `data/llm_cache/`, calibrated in `calibrate.py` (5.2% gap) |
+| 6. Live mode | Done: FastAPI + WebSocket server, "what if" news from the browser; 4 ready-made what-if runs on the website |
+| 7. Tune and check | Done: average gap 4.4% over 30 seeds (target was under 10%), all 8 fact checks pass |
+| 8. Polish and demo | Done: story mode, README with screenshots, `make demo` |
 
 ## 10. First tasks (original list)
 

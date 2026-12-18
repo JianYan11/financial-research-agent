@@ -6,8 +6,13 @@ export type TypeKey =
 
 export interface NewsEvent {
   id: string; date: string; title: string; text: string;
-  status: "confirmed" | "reported" | "alleged"; tick: number;
+  status: "confirmed" | "reported" | "alleged" | "what if"; tick: number;
 }
+
+/** Closing-price range over many random seeds (from backend seed_range). */
+export interface SeedRange { seeds: number[]; gaps: number[]; mean_gap: number; p10: number[]; p50: number[]; p90: number[] }
+
+export interface FactCheck { check: string; real: string; sim: string; ok: boolean }
 
 export interface Header {
   kind: "header";
@@ -24,6 +29,13 @@ export interface Header {
   signals_source?: string;
   background: { from: string; to: string; drift_per_day: number; why: string }[];
   config: { n_traders: number; seed: number };
+  seed_range?: SeedRange | null;
+  checks?: FactCheck[];
+  fit?: { rows: { date: string; real: number; sim: number; gap_pct: number }[]; mean_abs_gap_pct: number };
+  /** Set for what-if runs: what was changed. */
+  whatif?: { id: string; title: string; about: string };
+  /** True when the run comes from the live server. */
+  live?: boolean;
 }
 
 /** One cartoon on one tick: [mood -100..100, stance -1/0/1, heard 0/1, say or null] */
@@ -40,6 +52,7 @@ export interface Stats {
   mood_mean: number;
   fear_greed: number;
   short_units: number;
+  short_pnl?: number;
 }
 
 export interface Tick {
@@ -61,6 +74,16 @@ export function parseRun(text: string): Run {
   const header = msgs[0] as Header;
   if (header.kind !== "header") throw new Error("The first message must be the header");
   return { header, ticks: msgs.slice(1) as Tick[] };
+}
+
+/** One entry of runs/index.json: the saved runs the website can show. */
+export interface RunInfo { file: string; title: string; about: string; kind: "main" | "llm" | "whatif" }
+
+export async function loadIndex(): Promise<RunInfo[]> {
+  try {
+    const res = await fetch("runs/index.json");
+    return res.ok ? await res.json() : [];
+  } catch { return []; }
 }
 
 export async function loadRun(url: string): Promise<Run> {
